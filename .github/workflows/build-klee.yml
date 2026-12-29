@@ -73,6 +73,8 @@ jobs:
           DARWIN_SDK: ${{ github.workspace }}/sdks/iPhoneOS16.5.sdk
         run: |
           set -o pipefail
+          export PATH="/usr/lib/llvm-20/bin:$PATH"
+          clang --version | head -1
           mkdir -p "$GITHUB_WORKSPACE/logs"
           if ! make phone FROM="$GITHUB_WORKSPACE/klee" DEVICE=klee 2>&1 | tee "$GITHUB_WORKSPACE/logs/kernel.log" | tail -80; then
             cp -f "$GITHUB_WORKSPACE"/xnu-12377-hakios-deps/*.log "$GITHUB_WORKSPACE/logs/" 2>/dev/null || true
