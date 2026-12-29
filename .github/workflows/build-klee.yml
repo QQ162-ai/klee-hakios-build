@@ -1,8 +1,8 @@
 name: build-klee
 
-# Builds the HakiOS boot images for POCO X8 Pro (klee, MT6899) on a cloud runner:
-#   boot.img (64 MiB, slot B) + init_boot.img (8 MiB) + U-Boot + loader.efi
-# Sources: oosexgang/hakios-xnu-kernel (common), galanosmits-oss/hakios-klee (device package),
+# Cloud build of the HakiOS boot images for POCO X8 Pro (klee, MT6899):
+#   boot.img (64 MiB, slot B) + init_boot.img (8 MiB) + u-boot + loader.efi
+# Sources: oosexgang/hakios-xnu-kernel@common, galanosmits-oss/hakios-klee (device package),
 #          u-boot v2026.07 + klee profile, theos/sdks (iPhoneOS16.5.sdk), LineageOS avb (avbtool + test key).
 
 on:
@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
       - name: Free disk space
         uses: jlumbroso/free-disk-space@main
         with:
@@ -29,34 +32,39 @@ jobs:
 
       - name: Install packages
         run: |
-          set -e
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential git curl ca-certificates python3 python3-pyelftools \
-            xz-utils flex bison m4 autoconf automake gawk \
-            zlib1g-dev libssl-dev liblzma-dev libgnutls28-dev uuid-dev swig bc \
-            device-tree-compiler gcc-aarch64-linux-gnu
-          # clang 19+ is required by xnu-12377; try the distro's clang-20, else LLVM's apt repo
-          if ! sudo apt-get install -y clang-20 lld-20 llvm-20; then
-            curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
-            . /etc/os-release
-            echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/${VERSION_CODENAME}/ llvm-toolchain-${VERSION_CODENAME}-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
+          set -e -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/logs"
+          (
             sudo apt-get update
-            sudo apt-get install -y clang-20 lld-20 llvm-20
-          fi
-          clang-20 --version
+            sudo apt-get install -y --no-install-recommends \
+              build-essential git curl ca-certificates python3 python3-pyelftools \
+              xz-utils flex bison m4 autoconf automake gawk \
+              zlib1g-dev libssl-dev liblzma-dev libgnutls28-dev uuid-dev swig bc \
+              device-tree-compiler gcc-aarch64-linux-gnu
+            if ! sudo apt-get install -y clang-20 lld-20 llvm-20; then
+              curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
+              . /etc/os-release
+              echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/${VERSION_CODENAME}/ llvm-toolchain-${VERSION_CODENAME}-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
+              sudo apt-get update
+              sudo apt-get install -y clang-20 lld-20 llvm-20
+            fi
+            clang-20 --version
+          ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/install.log" | tail -40
 
       - name: Fetch sources
         run: |
-          set -e
-          git clone --depth 1 -b common https://github.com/oosexgang/hakios-xnu-kernel.git kernel-src
-          git clone --depth 1 https://github.com/galanosmits-oss/hakios-klee.git klee
-          git clone --depth 1 --branch v2026.07 https://github.com/u-boot/u-boot.git u-boot
-          git -C u-boot rev-parse HEAD
-          git clone --depth 1 https://github.com/LineageOS/android_external_avb.git avb
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git sdks
-          git -C sdks sparse-checkout set iPhoneOS16.5.sdk
-          du -sh sdks/iPhoneOS16.5.sdk
+          set -e -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/logs"
+          (
+            git clone --depth 1 -b common https://github.com/oosexgang/hakios-xnu-kernel.git kernel-src
+            git clone --depth 1 https://github.com/galanosmits-oss/hakios-klee.git klee
+            git clone --depth 1 --branch v2026.07 https://github.com/u-boot/u-boot.git u-boot
+            git -C u-boot rev-parse HEAD
+            git clone --depth 1 https://github.com/LineageOS/android_external_avb.git avb
+            git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git sdks
+            git -C sdks sparse-checkout set iPhoneOS16.5.sdk
+            du -sh sdks/iPhoneOS16.5.sdk
+          ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/fetch.log" | tail -20
 
       - name: Build kernel, loader and payload (make phone)
         working-directory: kernel-src
@@ -65,23 +73,25 @@ jobs:
           DARWIN_SDK: ${{ github.workspace }}/sdks/iPhoneOS16.5.sdk
         run: |
           set -e -o pipefail
-          make phone FROM="$GITHUB_WORKSPACE/klee" DEVICE=klee 2>&1 | tail -150
-          ls -la arch/arm64/boot/loader.efi build/images/klee/ || true
-          ls -la "$XNU_SRC/BUILD/obj/mach.development.bcm2837" 2>/dev/null || true
+          mkdir -p "$GITHUB_WORKSPACE/logs"
+          make phone FROM="$GITHUB_WORKSPACE/klee" DEVICE=klee 2>&1 | tee "$GITHUB_WORKSPACE/logs/kernel.log" | tail -80
+          ls -la arch/arm64/boot/loader.efi build/images/klee/
 
       - name: Build U-Boot for klee
         working-directory: u-boot
         run: |
-          set -e
+          set -e -o pipefail
           cp -r "$GITHUB_WORKSPACE/klee/uefi-profiles/poco/klee/u-boot/files/." .
-          make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- poco_klee_defconfig
-          make -j"$(nproc)" ARCH=arm CROSS_COMPILE=aarch64-linux-gnu-
+          (
+            make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- poco_klee_defconfig
+            make -j"$(nproc)" ARCH=arm CROSS_COMPILE=aarch64-linux-gnu-
+          ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/uboot.log" | tail -40
           ls -la u-boot.bin u-boot.dtb
           xxd -s 0x38 -l 4 u-boot.bin
 
       - name: Pack slot-B images (AVB footer, AOSP test key)
         run: |
-          set -e
+          set -e -o pipefail
           python3 klee/tools/mkimages.py \
             --u-boot u-boot/u-boot.bin \
             --dtb u-boot/u-boot.dtb \
@@ -90,9 +100,10 @@ jobs:
             --out-dir out \
             --avb \
             --avbtool avb/avbtool.py \
-            --avb-key avb/test/data/testkey_rsa4096.pem
+            --avb-key avb/test/data/testkey_rsa4096.pem \
+            2>&1 | tee "$GITHUB_WORKSPACE/logs/pack.log"
           ls -la out
-          sha256sum out/* u-boot/u-boot.bin kernel-src/arch/arm64/boot/loader.efi kernel-src/build/images/klee/klee.payload
+          sha256sum out/* u-boot/u-boot.bin kernel-src/arch/arm64/boot/loader.efi kernel-src/build/images/klee/klee.payload | tee "$GITHUB_WORKSPACE/logs/sha256.txt"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -104,12 +115,24 @@ jobs:
             u-boot/u-boot.bin
             u-boot/u-boot.dtb
             kernel-src/arch/arm64/boot/loader.efi
+            logs/sha256.txt
 
       - name: Release assets
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
-          gh release create "build-${{ github.run_number }}" out/boot.img out/init_boot.img \
-            --title "klee slot-B build ${{ github.run_number }}" --notes "SHA256 in the run log" || true
+          gh release create "build-${{ github.run_number }}" out/boot.img out/init_boot.img logs/sha256.txt \
+            --title "klee slot-B build ${{ github.run_number }}" --notes "boot.img / init_boot.img for slot B; sha256 in sha256.txt" || true
+
+      - name: Publish failure logs
+        if: failure()
+        run: |
+          mkdir -p logs
+          ls -la logs || true
+          git config user.email "ci@users.noreply.github.com"
+          git config user.name "ci"
+          git add -f logs
+          git commit -m "ci: failure logs for run ${{ github.run_number }} [skip ci]" || true
+          git pull --rebase origin main || true
+          git push || true
