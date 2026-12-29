@@ -88,6 +88,7 @@ jobs:
         run: |
           set -e -o pipefail
           cp -r "$GITHUB_WORKSPACE/klee/uefi-profiles/poco/klee/u-boot/files/." .
+          git apply "$GITHUB_WORKSPACE/u-boot-klee-fix.patch"
           (
             make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- poco_klee_defconfig
             make -j"$(nproc)" ARCH=arm CROSS_COMPILE=aarch64-linux-gnu-
