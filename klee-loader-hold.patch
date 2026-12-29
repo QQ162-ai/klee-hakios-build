@@ -1,14 +1,84 @@
 diff --git a/arch/arm64/boot/loader.c b/arch/arm64/boot/loader.c
-index fbac0e1..6de0695 100644
+index fbac0e1..c791e6b 100644
 --- a/arch/arm64/boot/loader.c
 +++ b/arch/arm64/boot/loader.c
-@@ -127,6 +127,13 @@ efi_main(efi_handle image, efi_system_table *st)
+@@ -60,6 +60,47 @@
+ #include "src/commands.c"         /* the commands taken over USB */
+ #include "src/ramfb.c"            /* QEMU's display in the shape of the phone's screen */
+ 
++/* klee: show the tail of a buffer on the panel, as readable text. What the
++ * kernel drew is cleared first, non-printable bytes never reach the firmware
++ * console (put_char), and runs of blank lines are folded so one screenful
++ * holds the panic text instead of noise. */
++static void
++screen_tail(const char *buf, uint64_t len, unsigned max_lines)
++{
++	uint64_t start = 0, seen = 0;
++	unsigned blanks = 0;
++
++	if (ST->con_out == NULL || ST->con_out->clear_screen == NULL) {
++		return;
++	}
++	for (uint64_t i = len; i > 0 && seen <= max_lines; i--) {
++		if (buf[i - 1] == '\n') {
++			seen++;
++			start = i - 1;
++		}
++	}
++	if (start < len && buf[start] == '\n') {
++		start++;
++	}
++	ST->con_out->clear_screen(ST->con_out);
++	console_attribute(EFI_TEXT_ATTRIBUTE(EFI_TEXT_LIGHTGRAY, EFI_TEXT_BLACK));
++	for (uint64_t i = start; i < len; i++) {
++		char c = buf[i];
++
++		if (c == '\n') {
++			if (blanks >= 2) {
++				continue;
++			}
++			blanks++;
++		} else if (c != '\r' && c != '\t' && (c < 0x20 || c > 0x7e)) {
++			continue;
++		} else if (c > 0x20) {
++			blanks = 0;
++		}
++		put_char(c);
++	}
++}
++
+ efi_status EFIAPI
+ efi_main(efi_handle image, efi_system_table *st)
+ {
+@@ -127,6 +168,35 @@ efi_main(efi_handle image, efi_system_table *st)
  	if (have_payload) {
  		run_kernel(0, 0);
  	}
-+	/* klee: stay here after the kernel came back (its log / panic stays on the screen);
-+	 * long-press power to reset. */
++	/* klee: stay here after the kernel came back. The screen is redrawn with
++	 * the tail of the panic log (the "pram" area XNU writes on panic, else the
++	 * composed loader + kernel log), then the USB fastboot channel is offered
++	 * so the host can fetch the whole log: fastboot get_staged log.txt. */
++	{
++		const char *pram = (const char *)PANIC_LOG_BASE;
++		uint64_t printable = 0;
++
++		for (uint64_t i = 0; i < PANIC_LOG_SIZE; i++) {
++			if ((pram[i] >= 0x20 && pram[i] <= 0x7e) || pram[i] == '\n') {
++				printable++;
++			}
++		}
++		if (printable > 256) {
++			screen_tail(pram, PANIC_LOG_SIZE, 44);
++		} else {
++			screen_tail(out_buf, staged_len, 44);
++		}
++	}
 +	print("\n(held after the kernel: long-press power to reboot)\n");
++	if (usb_start()) {
++		print("usb: fastboot get_staged log.txt fetches the full log\n");
++		flush_log();
++		usb_command_loop();
++	}
 +	for (;;) {
 +		wdt_pet();
 +		BS->stall(1000000);
@@ -16,3 +86,23 @@ index fbac0e1..6de0695 100644
  	reboot();
  	return 0;
  }
+diff --git a/arch/arm64/boot/src/console.c b/arch/arm64/boot/src/console.c
+index 6585b45..1028500 100644
+--- a/arch/arm64/boot/src/console.c
++++ b/arch/arm64/boot/src/console.c
+@@ -51,8 +51,14 @@ put_char(char c)
+ 	if (ST->con_out != NULL && !screen_quiet) {
+ 		if (c == '\n') {
+ 			w[0] = '\r', w[1] = '\n';
++		} else if (c == '\r' || c == '\t' || (c >= 0x20 && c <= 0x7e)) {
++			w[0] = (char16)(uint8_t)c;
+ 		} else {
+-			w[0] = (char16)c;
++			/* klee: the panel shows only printable ASCII. The kernel's log
++			 * holds arbitrary bytes; fed to the firmware console as UTF-16
++			 * they came out as glyphs and noise that hid the panic text.
++			 * The log buffer above keeps every byte, so nothing is lost. */
++			return;
+ 		}
+ 		ST->con_out->output_string(ST->con_out, w);
+ 	}
