@@ -1,0 +1,47 @@
+make[1]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios'
+make[2]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios'
+make[2]: warning: -j5 forced in submake: resetting jobserver mode.
+make[3]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san/memory'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/SETUP/config'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san/memory'
+       GENERATE kasan-denylist-x86_64
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/SETUP/config'
+             CC externs.o
+make[6]: clang: No such file or directory
+make[6]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/SETUP/config/Makefile:27: externs.o] Error 127
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/SETUP/config'
+make[5]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/makedefs/MakeInc.dir:76: build_setup] Error 2
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/SETUP/config'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/bsd/sys'
+make[4]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/makedefs/MakeInc.dir:77: build_setup_recurse_into_config] Error 2
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/SETUP'
+make[3]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/makedefs/MakeInc.dir:77: build_setup_recurse_into_SETUP] Error 2
+make[3]: *** Waiting for unfinished jobs....
+       GENERATE kasan-denylist-arm64
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san/memory'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san/memory'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/bsd/sys'
+       GENERATE bsd/sys/_posix_availability.h
+       GENERATE bsd/sys/_symbol_aliasing.h
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san/coverage'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san/coverage'
+       GENERATE kcov-denylist-x86_64
+       GENERATE kcov-denylist-arm64
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san/coverage'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san/coverage'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/san'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/bsd/sys'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/bsd/sys'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj/bsd'
+make[3]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/BUILD/obj'
+make[2]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/makedefs/MakeInc.top:402: build_setup_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
+make[2]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios'
+make[1]: *** [Makefile:238: exporthdrs] Error 2
+make[1]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios'
