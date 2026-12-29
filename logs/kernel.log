@@ -1,0 +1,28 @@
+tools/device.py add klee --from /home/runner/work/klee-hakios-build/klee-hakios-build/klee
+arch/arm64/boot/dts/klee: from /home/runner/work/klee-hakios-build/klee-hakios-build/klee
+next: tools/boards.py status klee; the builds make their tables themselves
+kernel/build.sh
+assemble.sh: fetching xnu-12377.121.6 from https://github.com/apple-oss-distributions/xnu.git
+assemble.sh: /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios: xnu-12377.121.6 + HakiOS, 316 files added or changed
+build.sh: stub /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios/bsd/dev/board/focaltech_fw.h (no FocalTech firmware)
+build.sh: /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios-deps/boards: 3 boards (klee, qemu-virt, redmi-note-10-je); wrote board_table.h, platforms.h, user_boards.h
+build.sh: gen_headers: /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios-deps/boards/kconfig.h: 60 of 60 symbols on (hakios)
+stage1: fetching AvailabilityVersions
+stage1: fetching libdispatch
+stage1: fetching libpthread
+stage1: fetching mm_bootstrap_cmds
+stage1: fetching tcsh
+stage1: fetching unifdef
+stage1: downloading the macOS 13.3 SDK for its DriverKit headers
+stage1: building mig
+stage1: building unifdef
+stage1: building tcsh
+stage1: done: /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios-deps/stage1
+build.sh: downloading the macOS 26.5 SDK for its DriverKit headers
+build.sh: Mach-O tools: LLVM's, in /usr/lib/llvm-20/bin
+build.sh:   (ld64.lld does not implement -image_base, -segaddr and -segment_order: the kernel shows that everything
+build.sh:    compiles and links, but it is not laid out as cctools' ld64 lays it out. Do not boot it.)
+build.sh: making the SDK: links to /home/runner/work/klee-hakios-build/klee-hakios-build/sdks/iPhoneOS16.5.sdk
+build.sh: exporting the kernel's headers
+build.sh: exporthdrs failed, see /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-hakios-deps/exporthdrs.log
+make: *** [Makefile:166: kernel] Error 1
