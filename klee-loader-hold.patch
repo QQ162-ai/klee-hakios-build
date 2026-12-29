@@ -1,0 +1,18 @@
+diff --git a/arch/arm64/boot/loader.c b/arch/arm64/boot/loader.c
+index fbac0e1..6de0695 100644
+--- a/arch/arm64/boot/loader.c
++++ b/arch/arm64/boot/loader.c
+@@ -127,6 +127,13 @@ efi_main(efi_handle image, efi_system_table *st)
+ 	if (have_payload) {
+ 		run_kernel(0, 0);
+ 	}
++	/* klee: stay here after the kernel came back (its log / panic stays on the screen);
++	 * long-press power to reset. */
++	print("\n(held after the kernel: long-press power to reboot)\n");
++	for (;;) {
++		wdt_pet();
++		BS->stall(1000000);
++	}
+ 	reboot();
+ 	return 0;
+ }

@@ -71,6 +71,7 @@ jobs:
           set -e
           sed -i 's/u"logdump"/u"expdb"/' kernel-src/arch/arm64/boot/src/conventions.h
           grep -n 'LOG_PARTITION' kernel-src/arch/arm64/boot/src/conventions.h
+          git -C kernel-src apply "$GITHUB_WORKSPACE/klee-loader-hold.patch"
 
       - name: Install theos toolchain (cctools ld64)
         run: |
