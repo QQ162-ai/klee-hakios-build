@@ -66,6 +66,12 @@ jobs:
             du -sh sdks/iPhoneOS16.5.sdk
           ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/fetch.log" | tail -20
 
+      - name: Patch loader log partition (klee has no logdump; use expdb)
+        run: |
+          set -e
+          sed -i 's/u"logdump"/u"expdb"/' kernel-src/arch/arm64/boot/src/conventions.h
+          grep -n 'LOG_PARTITION' kernel-src/arch/arm64/boot/src/conventions.h
+
       - name: Install theos toolchain (cctools ld64)
         run: |
           set -e
