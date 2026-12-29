@@ -73,7 +73,12 @@ jobs:
           grep -n 'LOG_PARTITION' kernel-src/arch/arm64/boot/src/conventions.h
           git -C kernel-src apply "$GITHUB_WORKSPACE/klee-loader-hold.patch"
           sed -i 's/"touchscreen=0"/"touchscreen=0", "hakios_free_hot=0"/' "$GITHUB_WORKSPACE/klee/board.dts"
+          # No root RAM disk is packed (no IPSW): the hard-coded rd=md0 makes XNU panic
+          # "IOFindBSDRoot: specified root memory device, md0, has not been configured"
+          # (IOKitBSDInit.cpp). Without it vfs_mountroot falls through to mockfs.
+          sed -i 's/"rd=md0", //' "$GITHUB_WORKSPACE/klee/board.dts"
           grep -n 'bootargs' "$GITHUB_WORKSPACE/klee/board.dts" | head -1
+          ! grep -q '"rd=md0"' "$GITHUB_WORKSPACE/klee/board.dts"
 
       - name: Install theos toolchain (cctools ld64)
         run: |
