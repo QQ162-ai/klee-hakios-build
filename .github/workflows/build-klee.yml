@@ -66,11 +66,21 @@ jobs:
             du -sh sdks/iPhoneOS16.5.sdk
           ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/fetch.log" | tail -20
 
+      - name: Install theos toolchain (cctools ld64)
+        run: |
+          set -e
+          mkdir -p "$HOME/theos/toolchain"
+          curl -fsSL -o /tmp/iostc.tar.xz https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz
+          tar -xJf /tmp/iostc.tar.xz -C "$HOME/theos/toolchain"
+          ls "$HOME/theos/toolchain/linux/iphone/bin" | head -40
+          if [ -x "$HOME/theos/toolchain/linux/iphone/bin/ld" ]; then echo CCTOOLS_LD_PRESENT; else echo NO_CCTOOLS_LD; fi
+
       - name: Build kernel, loader and payload (make phone)
         working-directory: kernel-src
         env:
           XNU_CLANG_DIR: /usr/lib/llvm-20/bin
           DARWIN_SDK: ${{ github.workspace }}/sdks/iPhoneOS16.5.sdk
+          TOOLCHAIN: cctools
           LOADER_CFLAGS: -DPAYLOAD_BASE=0xAC000000ULL -DPAYLOAD_MAX_SIZE=0x04000000ULL
         run: |
           set -o pipefail
