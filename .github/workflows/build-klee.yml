@@ -13,12 +13,41 @@ permissions:
   contents: write
 
 jobs:
+  rootfs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Install the Mach-O toolchain
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang lld python3
+
+      - name: Fetch the rootfs sources
+        run: git clone --depth 1 -b common https://github.com/oosexgang/hakios-xnu-kernel.git kernel-src
+
+      - name: Build the static-launchd APFS root
+        run: |
+          mkdir -p out
+          XNU_CLANG_DIR=/usr/bin kernel-src/tools/qemu-root.sh out/root.apfs
+          ls -la out/root.apfs
+
+      - name: Upload the test rootfs
+        uses: actions/upload-artifact@v4
+        with:
+          name: klee-test-rootfs
+          path: out/root.apfs
+
   build:
+    needs: rootfs
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Download the test rootfs
+        uses: actions/download-artifact@v4
+        with:
+          name: klee-test-rootfs
+          path: rootfs
 
       - name: Free disk space
         uses: jlumbroso/free-disk-space@main
@@ -73,12 +102,10 @@ jobs:
           grep -n 'LOG_PARTITION' kernel-src/arch/arm64/boot/src/conventions.h
           git -C kernel-src apply "$GITHUB_WORKSPACE/klee-loader-hold.patch"
           sed -i 's/"touchscreen=0"/"touchscreen=0", "hakios_free_hot=0"/' "$GITHUB_WORKSPACE/klee/board.dts"
-          # No root RAM disk is packed (no IPSW): the hard-coded rd=md0 makes XNU panic
-          # "IOFindBSDRoot: specified root memory device, md0, has not been configured"
-          # (IOKitBSDInit.cpp). Without it vfs_mountroot falls through to mockfs.
-          sed -i 's/"rd=md0", //' "$GITHUB_WORKSPACE/klee/board.dts"
+          # md0 is the APFS test root built by the rootfs job. The loader's RAMDisk
+          # range configures the memory device; APFS then supplies /sbin/launchd.
           grep -n 'bootargs' "$GITHUB_WORKSPACE/klee/board.dts" | head -1
-          ! grep -q '"rd=md0"' "$GITHUB_WORKSPACE/klee/board.dts"
+          grep -q '"rd=md0"' "$GITHUB_WORKSPACE/klee/board.dts"
 
       - name: Install theos toolchain (cctools ld64)
         run: |
@@ -124,6 +151,32 @@ jobs:
       - name: Pack slot-B images (AVB footer, AOSP test key)
         run: |
           set -e -o pipefail
+          mkdir -p out
+          cp rootfs/root.apfs out/root.apfs
+          python3 - <<'PY'
+          import struct
+          from pathlib import Path
+
+          path = Path('kernel-src/build/images/klee/klee.payload')
+          data = path.read_bytes()
+          magic, size = struct.unpack_from('<II', data)
+          assert magic == 0x50554E58 and size + 8 == len(data)
+          entries = []
+          at = 8
+          while at + 24 <= len(data):
+              name, length, _ = struct.unpack_from('<16sII', data, at)
+              if not name[0]:
+                  break
+              entries.append((name, data[at + 24:at + 24 + length]))
+              at += 24 + ((length + 15) & ~15)
+          entries = [(n, d) for n, d in entries if n.split(b'\0')[0] != b'ramdisk']
+          root = Path('rootfs/root.apfs').read_bytes()
+          entries.append((b'ramdisk', root))
+          body = b''.join(struct.pack('<16sII', n, len(d), 0) + d + b'\0' * (-len(d) % 16)
+                          for n, d in entries) + b'\0' * 24
+          path.write_bytes(struct.pack('<II', magic, len(body)) + body)
+          print(f'payload with APFS rootfs: {len(root)} root bytes, {len(body) + 8} payload bytes')
+          PY
           python3 klee/tools/mkimages.py \
             --u-boot u-boot/u-boot.bin \
             --dtb u-boot/u-boot.dtb \
@@ -144,6 +197,7 @@ jobs:
           path: |
             out/boot.img
             out/init_boot.img
+            out/root.apfs
             u-boot/u-boot.bin
             u-boot/u-boot.dtb
             kernel-src/arch/arm64/boot/loader.efi
@@ -154,7 +208,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "build-${{ github.run_number }}" out/boot.img out/init_boot.img logs/sha256.txt \
+          gh release create "build-${{ github.run_number }}" out/boot.img out/init_boot.img out/root.apfs logs/sha256.txt \
             --title "klee slot-B build ${{ github.run_number }}" --notes "boot.img / init_boot.img for slot B; sha256 in sha256.txt" || true
 
       - name: Publish failure logs
