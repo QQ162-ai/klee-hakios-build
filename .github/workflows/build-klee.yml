@@ -25,15 +25,30 @@ jobs:
 
       - name: Build the static-launchd APFS root
         run: |
+          set -o pipefail
           mkdir -p out
-          XNU_CLANG_DIR=/usr/bin kernel-src/tools/qemu-root.sh out/root.apfs
-          ls -la out/root.apfs
+          {
+            ls -l /usr/bin/clang /usr/bin/ld64.lld
+            XNU_CLANG_DIR=/usr/bin kernel-src/tools/qemu-root.sh out/root.apfs
+            ls -la out/root.apfs
+          } 2>&1 | tee rootfs-build.log
 
       - name: Upload the test rootfs
         uses: actions/upload-artifact@v4
         with:
           name: klee-test-rootfs
           path: out/root.apfs
+
+      - name: Publish the rootfs and its build log
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          assets=(rootfs-build.log)
+          [ ! -f out/root.apfs ] || assets+=(out/root.apfs)
+          gh release create "rootfs-${{ github.run_number }}" "${assets[@]}" \
+            --title "klee test rootfs ${{ github.run_number }}" \
+            --notes "Static-launchd APFS test root and its build log" || true
 
   build:
     needs: rootfs
