@@ -231,6 +231,7 @@ jobs:
           set -e -o pipefail
           export PATH="/usr/lib/llvm-20/bin:$PATH"
           cc -O2 -o arch/arm64/tools/pacstrip arch/arm64/tools/pacstrip.c -lcrypto
+          rm -rf "$IOS/dyld-strip" && mkdir -p "$IOS/dyld-strip"
           shopt -s nullglob
           dsc=("$IOS"/dyld/dyld_shared_cache_arm64e "$IOS"/dyld/dyld_shared_cache_arm64e.[0-9]*)
           echo "dyld cache files: ${#dsc[@]}"
