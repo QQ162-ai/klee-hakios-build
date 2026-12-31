@@ -156,9 +156,29 @@ jobs:
               s = s.replace(a, a + add, 1)
               c.write_text(s)
               print('MiniIOSurface.cpp: defined MiniIOSurfaceFlushCache')
+          # 3. duplicates between BoardGPU.cpp (Adreno) and KleeGPU.cpp (Mali): the link takes one definition of each
+          k = root / 'drivers/iokit/KleeGPU.cpp'
+          s = k.read_text()
+          stubs = ('extern "C" void DarwinGPUStart(void) {}\n', 'extern "C" void DarwinGPUStop(void) {}\n',
+                   'extern "C" void darwin_gpu_memory_report(void) {}\n', 'extern "C" void darwin_gpu_trim_all(void) {}\n')
+          if stubs[0] in s:
+              for line in stubs:
+                  assert line in s, line
+                  s = s.replace(line, '', 1)
+              k.write_text(s)
+              print('KleeGPU.cpp: dropped the 4 C stubs that BoardGPU.cpp already defines with the real prototypes')
+          b = root / 'drivers/iokit/BoardGPU.cpp'
+          s = b.read_text()
+          old = '\nMiniIOSurfaceDrawn(MiniIOSurface * surface, uint64_t milliseconds)\n{'
+          if old in s:
+              s = s.replace(old, '\nBoardGPUSurfaceDrawn(MiniIOSurface * surface, uint64_t milliseconds)\n{', 1)
+              b.write_text(s)
+              print('BoardGPU.cpp: Adreno MiniIOSurfaceDrawn renamed; the Mali-aware KleeGPU.cpp one is linked')
           PY
           grep -n "KleeGPU\|KleeUSBMux\|@@ -80,6" kernel-src/kernel/patches/0001-build.patch
           grep -n "MiniIOSurfaceFlushCache" kernel-src/drivers/iokit/MiniIOSurface.h kernel-src/drivers/iokit/MiniIOSurface.cpp
+          grep -n "BoardGPUSurfaceDrawn\|KleeSurfaceDrawn" kernel-src/drivers/iokit/BoardGPU.cpp | head -3
+          grep -n "DarwinGPUStart\|darwin_gpu_trim_all" kernel-src/drivers/iokit/KleeGPU.cpp | head -3
 
       - name: "Board boot arguments (test boot + usb_log=1 CDC-ACM live console)"
         run: |
