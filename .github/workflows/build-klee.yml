@@ -116,6 +116,31 @@ jobs:
             du -sh sdks/iPhoneOS16.5.sdk
           ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/fetch.log" | tail -20
 
+      - name: "Fix the kernel's iokit file list (KleeGPU.cpp, KleeUSBMux.cpp)"
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+          p = Path('kernel-src/kernel/patches/0001-build.patch')
+          s = p.read_text()
+          if 'iokit/Kernel/KleeGPU.cpp' in s:
+              print('already listed')
+              sys.exit(0)
+          m = re.search(r'^\+iokit/Kernel/MiniIOReport\.cpp[^\n]*\n', s, re.M)
+          assert m, 'anchor +iokit/Kernel/MiniIOReport.cpp not found in 0001-build.patch'
+          add = '+iokit/Kernel/KleeGPU.cpp\t\t\t\toptional iokitcpp\n+iokit/Kernel/KleeUSBMux.cpp\t\t\t\toptional iokitcpp\n'
+          s = s[:m.end()] + add + s[m.end():]
+          # the hunk that holds the iokit file list grew by two lines: count the added lines in that hunk
+          h = re.search(r'^@@ -80,6 \+80,(\d+) @@ iokit/Kernel/IOSubMemoryDescriptor\.cpp', s, re.M)
+          assert h, 'iokit/conf/files hunk header not found'
+          n = int(h.group(1)) + 2
+          s = s[:h.start(1)] + str(n) + s[h.end(1):]
+          p.write_text(s)
+          print('patched hunk to', n)
+          PY
+          grep -n "KleeGPU\|KleeUSBMux\|@@ -80,6" kernel-src/kernel/patches/0001-build.patch
+
       - name: "Board boot arguments (test boot + usb_log=1 CDC-ACM live console)"
         run: |
           set -e
