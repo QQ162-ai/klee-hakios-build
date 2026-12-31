@@ -33,20 +33,20 @@ make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-bui
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/san/memory'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/config'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/san/memory'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/san/memory'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/config'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/san/memory'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/bsd/sys'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/kextsymboltool'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/san/coverage'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/san/coverage'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/kextsymboltool'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/san'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/kextsymboltool'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/bsd/sys'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/setsegname'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/bsd'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/bsd/sys'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/san'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/setsegname'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/bsd'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/decomment'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/decomment'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/SETUP/installfile'
@@ -67,447 +67,447 @@ make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
 make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/arm'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/bsm'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/arm'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/bsm'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/arm'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/arm'
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/bsm'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/bsm'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/bsm'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/nvram'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/crypto/entropy'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/crypto/entropy'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/arm'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/nvram'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/nvram'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/nvram'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/machine'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/crypto/entropy'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/machine'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/crypto/entropy'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/crypto/entropy'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/crypto/entropy'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/machine'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/arm'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/arm'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/arm'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/platform'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/machine'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/machine'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/machine'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/machine'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/machine'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/machine'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/platform'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev/random'
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/crypto/entropy'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/machine'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/platform'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/machine'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/machine'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/machine'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/machine'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/platform'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/machine'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/platform'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/platform'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev/random'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev/random'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/power'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/power'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev/random'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev/random'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev/random'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/power'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/power'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/atm'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/pwr_mgt'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/power'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/dev'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/atm'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/power'
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/power'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/power'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/kern'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/atm'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/pwr_mgt'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/atm'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/atm'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/kern'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/pwr_mgt'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/kern'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/corpses'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/kern'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/kern'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/pwr_mgt'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/pwr_mgt'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/pwr_mgt'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/kern'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/kern'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/kern'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/rtc'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/corpses'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/libkern'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/rtc'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/machine'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/corpses'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/corpses'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/rtc'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/corpses'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/rtc'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/libkern'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/rtc'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/bank'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/libkern'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm64'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/libkern'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/libkern'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/machine'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/machine'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/system_management'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/machine'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm64'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/bank'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/system_management'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/machine'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm64'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm64'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/system_management'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/system_management'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/bank'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/c++'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/machine'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/bank'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/bank'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/machine'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/c++'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/machine'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/skywalk'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/c++'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/voucher'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/c++'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/skywalk'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/skywalk'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/skywalk'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/voucher'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/voucher'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/voucher'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/crypto'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/device'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/devfs'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/crypto'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/device'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/device'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/crypto'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/device'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/crypto'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/devfs'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/devfs'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/devfs'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/default_pager'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/img4'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/fifofs'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/default_pager'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/default_pager'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/default_pager'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm/pmap'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/fifofs'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/fifofs'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/fifofs'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/img4'
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm/pmap'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/img4'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/img4'
-make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm/pmap'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm/pmap'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach_debug'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/routefs'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/image4'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit/crypto'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach_debug'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach_debug'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach_debug'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit/crypto'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit/crypto'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit/crypto'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/image4'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/routefs'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/routefs'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/image4'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/routefs'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/image4'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/specfs'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coretrust'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kern'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/Exclaves'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/specfs'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coretrust'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coretrust'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coretrust'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kern'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/specfs'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/Exclaves'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/specfs'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/Exclaves'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/Exclaves'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kern'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kern'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/union'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/apple_encrypted_archive'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/union'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kdp'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/union'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/union'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/apple_encrypted_archive'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kdp'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/apple_encrypted_archive'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/apple_encrypted_archive'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kdp'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kdp'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/amfi'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/nullfs'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/bank'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/bank'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/bank'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/rtc'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/rtc'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/rtc'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm64'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/ipc'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/amfi'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/amfi'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/nullfs'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/amfi'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/nullfs'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/nullfs'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/machine'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm64'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm64'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/voucher'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/system_management'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm64'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm64'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/machine'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm64'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/machine'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/voucher'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/machine'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm64'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach/arm64'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/system_management'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/system_management'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/system_management'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/voucher'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/voucher'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/skywalk'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/device'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/skywalk'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/skywalk'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit/skywalk'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/devfs'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/device'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/device'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/device'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/devfs'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/devfs'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/devfs'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/IOKit'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/fifofs'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/default_pager'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/fifofs'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/fifofs'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/fifofs'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/default_pager'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/default_pager'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/default_pager'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/routefs'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/arm'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit/crypto'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach_debug'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/arm'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/routefs'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/arm'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/arm'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/routefs'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/routefs'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach_debug'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit/crypto'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm/pmap'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach_debug'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/mach_debug'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit/crypto'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit/crypto'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/specfs'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm/pmap'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kern'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DriverKit'
+make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm/pmap'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm/pmap'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/specfs'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/Exclaves'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kern'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64/sptm'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kern'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/specfs'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/specfs'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kern'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/Exclaves'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/Exclaves'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/Exclaves'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/union'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kdp'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/arm64'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/union'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kdp'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kdp'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kdp'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/union'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/union'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/ipc'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/ipc'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/ipc'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/ipc'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm64'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coreanalytics'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/arm'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm64'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert/arm64'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/arm'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/arm'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coreanalytics'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coreanalytics'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coreanalytics'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/nullfs'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/nullfs'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/nullfs'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/nullfs'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/machine'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/bindfs'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/pexpert'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/machine'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/machine'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/machine'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/machine'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/bindfs'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/compression'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/bindfs'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs/bindfs'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/machine'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/compression'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/machine'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/machine'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/c++'
+make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[3]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/c++'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/c++'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/miscfs'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/compression'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/c++'
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/compression'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/UserNotification'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/UserNotification'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/UserNotification'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/net'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/UserNotification'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/gssd'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/net'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/memory'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/crypto'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/memory'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/net'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/os'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/gssd'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/net'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/memory'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/net'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/memory'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/crypto'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/gssd'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/crypto'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/crypto'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/coverage'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/gssd'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/gssd'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/img4'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/gssd'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/os'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kextd'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/os'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/os'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netinet'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kextd'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kextd'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kextd'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/firehose'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/coverage'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/img4'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/coverage'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/coverage'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/img4'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kextd'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/img4'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netinet'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netinet'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netinet'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/lockd'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kextd'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kextd'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kextd'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/image4'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
 make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/firehose'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/firehose'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/lockd'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/firehose'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netinet6'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/lockd'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/lockd'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/lockd'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/image4'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/image4'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/image4'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netinet6'
-make[3]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/lockd'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netinet6'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netinet6'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/vm'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/memory'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/lockd'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/lockd'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coretrust'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coretrust'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netkey'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/vm'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/vm'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/vm'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/memory'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/memory'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coretrust'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/vm'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coretrust'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netkey'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/memory'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/vm'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netkey'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/netkey'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/apple_encrypted_archive'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/vm'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/vm'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/apple_encrypted_archive'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/libsa'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/security'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/coverage'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/apple_encrypted_archive'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/apple_encrypted_archive'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/libsa'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/libsa'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/coverage'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/libsa'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/coverage'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/amfi'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/security/audit'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/coverage'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/libsa'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/libsa'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/amfi'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/security/audit'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/amfi'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/amfi'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/security/audit'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/console'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/security/audit'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/console'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/console'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/security'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coreanalytics'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/console'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/console'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/security'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/security'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coreanalytics'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coreanalytics'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/coreanalytics'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kperf'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kperf'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kperf'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/kperf'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/compression'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/core'
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/prng'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/core'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/compression'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/prng'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/core'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/core'
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/compression'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern/compression'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/prng'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/prng'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/prng'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/channel'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/libkern'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/tests'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/channel'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/channel'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/channel'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/tests'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/os'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/tests'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/tests'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/mem'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/os'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/os'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/os'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/mem'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/mem'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/mem'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/firehose'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/nexus'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/firehose'
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/firehose'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/firehose'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/nexus'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/nexus'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/nexus'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/packet'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/packet'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/skywalk/packet'
@@ -573,41 +573,41 @@ make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-bui
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/conf'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/conf'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/conf'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/conf'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/conf'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/conf'
+make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/conf'
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/conf'
-make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/conf'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/conf'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/conf'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/conf'
+make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/conf'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/conf'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT'
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT'
-             CC device_tree.o
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/DEVELOPMENT'
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/DEVELOPMENT'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT'
-             CC mac_audit.o
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT'
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/DriverKit'
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/DEVELOPMENT'
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT'
-make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/DEVELOPMENT'
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/atm'
 make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/DriverKit'
+             CC device_tree.o
             IIG IOBufferMemoryDescriptor.h
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/DEVELOPMENT'
-            IIG IODMACommand.h
-             CC nfs_syscalls.o
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/DEVELOPMENT'
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/atm'
+             CC mac_audit.o
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/atm'
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/default_pager'
-make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/default_pager'
+            IIG IODMACommand.h
             IIG IODataQueueDispatchSource.h
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/default_pager'
+make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/DEVELOPMENT'
+make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/default_pager'
+            IIG IODispatchQueue.h
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/device'
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/DEVELOPMENT'
+            IIG IODispatchSource.h
 make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/device'
             MIG device_server.h
-            IIG IODispatchQueue.h
-            IIG IODispatchSource.h
+             CC nfs_syscalls.o
             IIG IOEventLink.h
             IIG IOExtensiblePaniclog.h
             IIG IOInterruptDispatchSource.h
@@ -618,81 +618,86 @@ make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-bui
             IIG IOServiceStateNotificationDispatchSource.h
             IIG IOUserClient.h
             IIG IOUserServer.h
+make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/device'
+make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/device'
             IIG IOWorkGroup.h
             IIG OSAction.h
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/kern'
             IIG OSObject.h
+make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/kern'
 make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/DriverKit'
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/DriverKit'
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Exclaves'
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/mach'
+             CC mac_base.o
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Exclaves'
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests'
-make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests'
-make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/device'
-make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/device'
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests/TestServices'
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/kern'
              CC bootargs.o
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests'
+make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/mach'
+make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests'
+            MIG audit_triggers_user.c
+make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests/TestServices'
 make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests/TestServices'
             IIG TestDextRematch.h
-make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/kern'
 iig shim: no pre-generated header for TestDextRematch; emitting a stub
-make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/mach'
 make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests/TestServices'
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Tests/TestServices'
-             CC mac_base.o
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT'
             C++ OSObject.iig.cpo
-make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/mach'
-            MIG audit_triggers_user.c
              CC netboot.o
             MIG clock_reply_user.c
              CC pe_gen.o
             MIG coalition_notification_user.c
              CC kcformat.o
              CC dtrace.o
-            C++ OSAction.iig.cpo
-            C++ IOService.iig.cpo
             MIG doubleagent_mig_user.c
-             CC pe_bootargs.o
              CC mac_data.o
-            C++ IOExtensiblePaniclog.iig.cpo
-             CC pe_consistent_debug.o
             MIG exc_user.c
-             CC mac_label.o
-            C++ IOUserClient.iig.cpo
-            C++ IOMemoryDescriptor.iig.cpo
+             CC pe_bootargs.o
             MIG fairplayd_notification_user.c
-             CC pe_fiq.o
-            C++ IOBufferMemoryDescriptor.iig.cpo
-            C++ IOMemoryMap.iig.cpo
-             CC mac_necp.o
+            C++ OSAction.iig.cpo
+             CC mac_label.o
+            C++ IOService.iig.cpo
+             CC pe_consistent_debug.o
+            C++ IOExtensiblePaniclog.iig.cpo
             MIG arcade_upcall_user.c
-            C++ IODispatchSource.iig.cpo
-             CC pe_identify_machine.o
-            C++ IODispatchQueue.iig.cpo
-            C++ IOInterruptDispatchSource.iig.cpo
+             CC pe_fiq.o
             MIG host_notify_reply_user.c
-             CC pe_init.o
+             CC mac_necp.o
+            C++ IOUserClient.iig.cpo
+             CC pe_identify_machine.o
+            C++ IOMemoryDescriptor.iig.cpo
+            MIG ktrace_background_user.c
+            C++ IOBufferMemoryDescriptor.iig.cpo
              CC mac_process.o
+            MIG memory_error_notification_user.c
+             CC pe_init.o
+            C++ IOMemoryMap.iig.cpo
+            C++ IODispatchSource.iig.cpo
+            C++ IODispatchQueue.iig.cpo
+            MIG mach_exc_user.c
+            C++ IOInterruptDispatchSource.iig.cpo
             C++ IODataQueueDispatchSource.iig.cpo
             C++ IOServiceNotificationDispatchSource.iig.cpo
-            MIG ktrace_background_user.c
+            MIG mach_notify_user.c
             C++ IOServiceStateNotificationDispatchSource.iig.cpo
             C++ IOEventLink.iig.cpo
-            MIG memory_error_notification_user.c
-            C++ IOWorkGroup.iig.cpo
-             CC pe_kprintf.o
-            C++ IOUserServer.iig.cpo
-            C++ IODMACommand.iig.cpo
-            MIG mach_exc_user.c
-             CC pe_serial.o
-            C++ IOLib.cpo
-            MIG mach_notify_user.c
-             CC mac_vfs.o
-             CC hwtrace.o
             MIG mach_test_upcall_user.c
+             CC pe_kprintf.o
+            C++ IOWorkGroup.iig.cpo
             MIG resource_notify_user.c
+            C++ IOUserServer.iig.cpo
+             CC pe_serial.o
+             CC mac_vfs.o
+            C++ IODMACommand.iig.cpo
+            MIG task_access_user.c
+            C++ IOLib.cpo
+            MIG telemetry_notification_user.c
+             CC hwtrace.o
+            MIG iocompressionstats_notification_user.c
+            MIG upl_user.c
              CC apt_msg.o
+            MIG vfs_nspace_user.c
      LDFILELIST pexpert
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT'
@@ -703,106 +708,95 @@ make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-bui
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/conf'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/conf'
-            MIG task_access_user.c
             C++ IOLocks.cpo
+            MIG vm_map_user.c
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/DEVELOPMENT'
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/DEVELOPMENT'
              CC OSAtomicOperations.o
-            MIG telemetry_notification_user.c
              CC OSSpinLock.o
-            C++ IOConditionLock.cpo
-            C++ OSDebug.cpo
-            MIG iocompressionstats_notification_user.c
-            MIG upl_user.c
-            MIG vfs_nspace_user.c
-            C++ IOStartIOKit.cpo
-            C++ OSMetaClass.cpo
-            MIG vm_map_user.c
             MIG sysdiagnose_notification_user.c
+            C++ OSDebug.cpo
+            C++ IOConditionLock.cpo
             MIG arcade_register_server.c
             MIG clock_server.c
+            C++ OSMetaClass.cpo
+            C++ IOStartIOKit.cpo
              CC mac_vfs_subr.o
-            C++ OSObject.cpo
-            C++ IODeviceTreeSupport.cpo
             MIG exc_server.c
-             CC lockprof.o
-             CC mac_skywalk.o
             MIG host_priv_server.c
+             CC mac_skywalk.o
+            C++ IODeviceTreeSupport.cpo
+            C++ OSObject.cpo
+            MIG mach_eventlink_server.c
+             CC lockprof.o
+            MIG mach_exc_server.c
+             CC mac_system.o
+            MIG mach_host_server.c
              CC lockstat.o
             C++ OSArray.cpo
-            MIG mach_eventlink_server.c
-             CC mac_system.o
-             CC dtrace_ptss.o
-            MIG mach_exc_server.c
-            C++ IORegistryEntry.cpo
-             CC dtrace_subr.o
-            C++ OSBoolean.cpo
-            MIG mach_host_server.c
-             CC mac_sysv_sem.o
-             CC dtrace_glue.o
             MIG mach_notify_server.c
-            C++ OSCollection.cpo
-             CC mac_sysv_shm.o
+            C++ IORegistryEntry.cpo
+             CC mac_sysv_sem.o
+             CC dtrace_ptss.o
             MIG mach_port_server.c
+             CC mac_sysv_shm.o
+            C++ OSBoolean.cpo
+             CC dtrace_subr.o
             MIG mach_vm_server.c
+            MIG mach_voucher_server.c
+             CC mac_sysv_msg.o
+            C++ OSCollection.cpo
+             CC dtrace_glue.o
+            MIG memory_entry_server.c
+            MIG processor_server.c
+            C++ IOService.cpo
+             CC mac_posix_sem.o
+            MIG processor_set_server.c
             C++ OSCollectionIterator.cpo
              CC dtrace_xoroshiro128_plus.o
-             CC blist.o
-             CC mac_sysv_msg.o
-            MIG mach_voucher_server.c
-            C++ IOService.cpo
-            C++ OSData.cpo
-            MIG memory_entry_server.c
-             CC fbt.o
-            MIG processor_server.c
-            MIG processor_set_server.c
-             CC fbt_blacklist.o
             MIG restartable_server.c
-             CC mac_posix_sem.o
-            MIG task_server.c
-            C++ OSDictionary.cpo
-             CC sdt.o
-            MIG thread_act_server.c
+             CC blist.o
              CC mac_posix_shm.o
-             CC sdt_subr.o
+            C++ OSData.cpo
+            MIG task_server.c
+            MIG thread_act_server.c
+             CC fbt.o
             MIG upl_server.c
-            C++ OSIterator.cpo
-            MIG vm_map_server.c
-             CC systrace.o
              CC mac_socket.o
-            C++ OSKext.cpo
+             CC fbt_blacklist.o
+            C++ OSDictionary.cpo
+            MIG vm_map_server.c
+             CC sdt.o
             MIG vm32_map_server.c
+             CC mac_pipe.o
             MIG checked
 /usr/bin/python3 /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/tools/vm_sanitize_enforcement.py arcade_register_server.c clock_server.c exc_server.c host_priv_server.c mach_eventlink_server.c mach_exc_server.c mach_host_server.c mach_notify_server.c mach_port_server.c mach_vm_server.c mach_voucher_server.c memory_entry_server.c processor_server.c processor_set_server.c restartable_server.c task_server.c thread_act_server.c upl_server.c vm_map_server.c vm32_map_server.c
-             CC profile_prvd.o
-             CC mac_pipe.o
-             CC fasttrap.o
+             CC sdt_subr.o
+             CC mac_iokit.o
+            C++ OSIterator.cpo
 touch checked
 make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/mach'
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/mach'
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/UserNotification'
 make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/UserNotification'
             MIG UNDRequest.c
+             CC systrace.o
+            C++ OSKext.cpo
+             CC mac_file.o
             MIG UNDReplyServer.c
-             CC mac_iokit.o
+             CC profile_prvd.o
 make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/UserNotification'
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/UserNotification'
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/gssd'
 make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/gssd'
             MIG gssd_mach.c
-       GENERATE bsd.syscalls.master from /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/bsd/kern/syscalls.master
+             CC fasttrap.o
+             CC mac_priv.o
 make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/gssd'
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/gssd'
-       GENERATE systrace_args.c from bsd.syscalls.master
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/kextd'
-             CC mac_file.o
 make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/kextd'
             MIG kextd_mach.c
-awk: cmd. line:452: warning: escape sequence `\*' treated as plain `*'
-awk: cmd. line:550: warning: escape sequence `\(' treated as plain `('
-awk: cmd. line:550: warning: escape sequence `\)' treated as plain `)'
-             CC systrace_args.o
-            C++ IOServicePM.cpo
 make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/kextd'
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/kextd'
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/lockd'
@@ -810,21 +804,21 @@ make[9]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-bui
             MIG lockd_mach.c
 make[9]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/lockd'
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/lockd'
-             CC mac_priv.o
+             CC mac_pty.o
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT'
              CC gssd_mach.o
-             CC mac_pty.o
-             CC lockd_mach.o
-             CC randomdev.o
-             CC kextd_mach.o
+            C++ IOServicePM.cpo
+       GENERATE bsd.syscalls.master from /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/bsd/kern/syscalls.master
+       GENERATE systrace_args.c from bsd.syscalls.master
+awk: cmd. line:452: warning: escape sequence `\*' treated as plain `*'
+awk: cmd. line:550: warning: escape sequence `\(' treated as plain `('
+awk: cmd. line:550: warning: escape sequence `\)' treated as plain `)'
              CC mac_kext.o
-             CC KUNCUserNotifications.o
-             CC memdev.o
+             CC systrace_args.o
+             CC lockd_mach.o
              CC mac_mach.o
-             CC kdp.o
-             CC mem.o
-             CC kern_stackshot.o
-             CC munge.o
+             CC kextd_mach.o
+             CC KUNCUserNotifications.o
      LDFILELIST security
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/DEVELOPMENT'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/security/DEVELOPMENT'
@@ -834,15 +828,14 @@ make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa/conf'
-            C++ OSNumber.cpo
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa/conf'
+             CC kdp.o
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa/DEVELOPMENT'
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa/DEVELOPMENT'
             C++ bootstrap.cpo
-             CC unix_startup.o
-            C++ OSOrderedSet.cpo
-             CC soc.o
-            C++ OSRuntime.cpo
+             CC randomdev.o
+             CC memdev.o
+             CC kern_stackshot.o
      LDFILELIST libsa
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa/DEVELOPMENT'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libsa/DEVELOPMENT'
@@ -853,190 +846,199 @@ make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-bui
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
        GENERATE System.kext/Info.plist
-            C++ IOPMinformee.cpo
        GENERATE System.kext/PlugIns/Kasan.kext/Info.plist
        GENERATE System.kext/PlugIns/Kcov.kext/Info.plist
        GENERATE System.kext/PlugIns/AppleNMI.kext/Info.plist
-             CC input.o
-             CC OSRuntimeSupport.o
        GENERATE System.kext/PlugIns/ApplePlatformFamily.kext/Info.plist
        GENERATE System.kext/PlugIns/IONVRAMFamily.kext/Info.plist
-            C++ OSSerialize.cpo
+             CC mem.o
        GENERATE System.kext/PlugIns/IOSystemManagement.kext/Info.plist
-            C++ IOPMinformeeList.cpo
        GENERATE System.kext/PlugIns/BSDKernel.kext/Info.plist
        GENERATE System.kext/PlugIns/IOKit.kext/Info.plist
        GENERATE System.kext/PlugIns/Libkern.kext/Info.plist
        GENERATE System.kext/PlugIns/Mach.kext/Info.plist
-             CC drivers.o
        GENERATE System.kext/PlugIns/MACFramework.kext/Info.plist
+             CC munge.o
        GENERATE System.kext/PlugIns/Unsupported.kext/Info.plist
-             CC testpoints.o
        GENERATE System.kext/PlugIns/Private.kext/Info.plist
     SYMSETPLIST BSDKernel (arm64)
     SYMSETPLIST IOKit (arm64)
     SYMSETPLIST Libkern (arm64)
-            C++ OSSet.cpo
-            C++ IOPMPowerStateQueue.cpo
     SYMSETPLIST Mach (arm64)
+             CC unix_startup.o
     SYMSETPLIST MACFramework (arm64)
     SYMSETPLIST Unsupported (arm64)
     SYMSETPLIST Private (arm64)
     SYMSETPLIST Kasan (arm64)
     SYMSETPLIST Kcov (arm64)
-             CC exclaves_test_stackshot.o
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
 make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/config'
 make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-            C++ OSString.cpo
 make[5]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/conf'
 make[6]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/conf'
-            C++ IOCatalogue.cpo
+            C++ OSNumber.cpo
 make[7]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/DEVELOPMENT'
 make[8]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/DEVELOPMENT'
              CC ubsan_minimal.o
-             CC kdp_common.o
-            C++ OSSymbol.cpo
+             CC soc.o
+            C++ IOPMinformee.cpo
      LDFILELIST san
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/DEVELOPMENT'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/DEVELOPMENT'
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/conf'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san/conf'
 make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/san'
+            C++ OSOrderedSet.cpo
+             CC testpoints.o
+            C++ IOPMinformeeList.cpo
+             CC input.o
+            C++ OSRuntime.cpo
+             CC exclaves_test_stackshot.o
+             CC drivers.o
+             CC kdp_common.o
+            C++ IOPMPowerStateQueue.cpo
+             CC OSRuntimeSupport.o
+            C++ OSSerialize.cpo
+            C++ IOCatalogue.cpo
              CC kdp_udp.o
-            C++ OSUnserialize.cpo
+            C++ OSSet.cpo
+            C++ OSString.cpo
             C++ IOPMPowerSource.cpo
-            C++ IOPMPowerSourceList.cpo
-            C++ OSUnserializeXML.cpo
              CC kdp_core.o
-            C++ IOPMGR.cpo
-            C++ OSSerializeBinary.cpo
+            C++ OSSymbol.cpo
+            C++ IOPMPowerSourceList.cpo
              CC user_core.o
-            C++ IOPolledInterface.cpo
+            C++ OSUnserialize.cpo
+            C++ IOPMGR.cpo
              CC out_buffer.o
-            C++ OSValueObject.cpo
+            C++ OSUnserializeXML.cpo
              CC out_disk.o
-            C++ IOWorkLoop.cpo
-            C++ priority_queue.cpo
+            C++ IOPolledInterface.cpo
              CC out_lz4.o
-             CC early_boot.o
-            C++ IOEventSource.cpo
+            C++ IOWorkLoop.cpo
+            C++ OSSerializeBinary.cpo
              CC out_net.o
-            C++ coreanalytics_shim.cpo
-             CC virtio_input.o
-            C++ IOInterruptEventSource.cpo
+             CC early_boot.o
              CC out_progress_notify.o
-             CC goodix.o
-            C++ OSKextLib.cpo
+            C++ OSValueObject.cpo
+            C++ IOEventSource.cpo
              CC out_shmem.o
+             CC virtio_input.o
+            C++ priority_queue.cpo
+             CC goodix.o
+            C++ IOInterruptEventSource.cpo
+             CC out_zlib.o
+             CC out_memory_backing_aware_buffer.o
+            C++ coreanalytics_shim.cpo
             C++ IOCommandGate.cpo
+             CC bt_uart.o
+             CC processor_core.o
+            C++ OSKextLib.cpo
+            C++ IOCommand.cpo
+            C++ IOCommandPool.cpo
+             CC kdp_serial.o
+             CC bt_host.o
+             CC ipc_entry.o
              CC mkext.o
              CC OSKextVersion.o
-             CC out_zlib.o
-             CC bt_uart.o
-            C++ IOCommand.cpo
-             CC inet_aton.o
-             CC out_memory_backing_aware_buffer.o
-            C++ IOCommandPool.cpo
-             CC inet_ntoa.o
-             CC inet_ntop.o
-             CC bt_host.o
-             CC processor_core.o
             C++ IOCommandQueue.cpo
-             CC inet_pton.o
             C++ IODMAEventSource.cpo
-             CC scanf.o
-             CC kdp_serial.o
-             CC ipc_entry.o
-             CC uuid.o
-            C++ IOFilterInterruptEventSource.cpo
-             CC bt_wcn6750.o
-             CC log.o
+             CC inet_aton.o
              CC ipc_eventlink.o
+             CC inet_ntoa.o
+             CC bt_wcn6750.o
+             CC inet_ntop.o
+            C++ IOFilterInterruptEventSource.cpo
+             CC ipc_hash.o
+             CC inet_pton.o
+             CC ipc_importance.o
+             CC scanf.o
             C++ IOTimerEventSource.cpo
              CC hid.o
-             CC ipc_hash.o
-             CC log_encode.o
+             CC uuid.o
+             CC log.o
              CC loc.o
             C++ IOBufferMemoryDescriptor.cpo
-             CC ipc_importance.o
-             CC log_mem.o
              CC gnss.o
-             CC log_queue.o
-            C++ IODMACommand.cpo
+             CC ipc_init.o
+             CC log_encode.o
              CC ssc.o
+             CC ipc_kmsg.o
+            C++ IODMACommand.cpo
+             CC log_mem.o
+             CC log_queue.o
+             CC fastrpc.o
+            C++ IODeviceMemory.cpo
              CC object.o
              CC internal.o
-             CC ipc_init.o
+             CC fastrpc_local.o
+            C++ IOInterleavedMemoryDescriptor.cpo
              CC refcnt.o
-             CC ipc_kmsg.o
-            C++ IODeviceMemory.cpo
-             CC fastrpc.o
+             CC ipc_mqueue.o
+             CC fts.o
+            C++ IOMapper.cpo
              CC system_event_log.o
              CC kernel_mach_header.o
-            C++ IOInterleavedMemoryDescriptor.cpo
-             CC fastrpc_local.o
+             CC ipc_notify.o
              CC adler32.o
              CC compress.o
-             CC z_crc32.o
-            C++ IOMapper.cpo
-             CC deflate.o
-             CC fts.o
-             CC infback.o
             C++ IOMemoryCursor.cpo
-             CC ipc_mqueue.o
-             CC synaptics.o
-             CC inffast.o
-            C++ IOMemoryDescriptor.cpo
-             CC inflate.o
-             CC ipc_notify.o
-             CC ft5x06.o
              CC ipc_object.o
+             CC z_crc32.o
+             CC synaptics.o
+             CC deflate.o
+            C++ IOMemoryDescriptor.cpo
+             CC ipc_policy.o
+             CC infback.o
+             CC ft5x06.o
+             CC inffast.o
+             CC ipc_port.o
+             CC inflate.o
+             CC touch_spi.o
              CC inftrees.o
              CC trees.o
-             CC touch_spi.o
-             CC ipc_policy.o
+             CC ipc_pset.o
              CC uncompr.o
              CC zutil.o
              CC register_crypto.o
+             CC cputop.o
+             CC ipc_right.o
              CC corecrypto_sha2.o
-             CC ipc_port.o
              CC corecrypto_sha1.o
+             CC buttons.o
+            C++ IOMultiMemoryDescriptor.cpo
              CC corecrypto_md5.o
              CC corecrypto_des.o
-             CC cputop.o
+             CC rtc.o
              CC corecrypto_aes.o
+             CC ipc_space.o
              CC corecrypto_aesxts.o
-             CC buttons.o
+            C++ IORangeAllocator.cpo
+             CC battery.o
              CC corecrypto_rand.o
-             CC ipc_pset.o
-            C++ IOMultiMemoryDescriptor.cpo
              CC corecrypto_rsa.o
              CC corecrypto_chacha20poly1305.o
-             CC coretrust.o
-             CC rtc.o
-             CC apple_encrypted_archive.o
-             CC ipc_right.o
-            C++ IORangeAllocator.cpo
-             CC interface.o
-             CC battery.o
-             CC dlxk.o
-             CC amfi.o
-            C++ IOSubMemoryDescriptor.cpo
-             CC miniamfi.o
-             CC ufs.o
-            C++ miniamfi_entitlements.cpo
-            C++ IOGuardPageMemoryDescriptor.cpo
-             CC ipc_space.o
-             CC stack_protector.o
-             CC ptrauth_utils.o
-            C++ IOPlatformExpert.cpo
-            C++ runtime.cpo
              CC ipc_service_port.o
-             CC libclosuredata.o
-             CC ufshc.o
+             CC coretrust.o
+            C++ IOSubMemoryDescriptor.cpo
+             CC ufs.o
+             CC apple_encrypted_archive.o
+             CC interface.o
              CC ipc_voucher.o
+             CC dlxk.o
+            C++ IOGuardPageMemoryDescriptor.cpo
+             CC amfi.o
+             CC miniamfi.o
+            C++ miniamfi_entitlements.cpo
+            C++ IOPlatformExpert.cpo
+             CC mach_debug.o
+             CC stack_protector.o
+             CC ufshc.o
+             CC ptrauth_utils.o
+            C++ runtime.cpo
+             CC mach_kernelrpc.o
+             CC libclosuredata.o
              CC compression.o
      LDFILELIST libkern
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/DEVELOPMENT'
@@ -1045,354 +1047,319 @@ make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern/conf'
 make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/libkern'
             C++ GenericARMPE.cpo
-             CC mach_debug.o
-            C++ MiniIOSurface.cpo
-             CC net.o
-             CC mach_kernelrpc.o
-             CC virtio_net.o
              CC mach_msg.o
-             CC virtio.o
-            C++ MiniIOSurfaceUserClient.cpo
-             CC apple80211.o
+             CC net.o
+            C++ MiniIOSurface.cpo
+             CC virtio_net.o
              CC mach_port.o
-             CC cpufreq.o
+             CC virtio.o
+             CC apple80211.o
+            C++ MiniIOSurfaceUserClient.cpo
              CC affinity.o
-            C++ MiniIOSurfaceEvent.cpo
+             CC cpufreq.o
              CC ast.o
-             CC backtrace.o
+            C++ MiniIOSurfaceEvent.cpo
              CC scmi_perf.o
-            C++ MiniIOMobileFramebuffer.cpo
+             CC backtrace.o
              CC ddr.o
-             CC btlog.o
              CC bench.o
+            C++ MiniIOMobileFramebuffer.cpo
              CC adreno.o
+             CC btlog.o
              CC adreno_clock.o
+             CC adreno_firmware.o
+             CC adreno_gmu.o
              CC build_config.o
              CC clock.o
-             CC adreno_firmware.o
-            C++ MiniIOAccelerator.cpo
-             CC adreno_gmu.o
-             CC clock_oldops.o
-            C++ MiniIOMobileFramebufferUserClient.cpo
-             CC coalition.o
              CC adreno_core.o
-            C++ BoardGPU.cpo
              CC adreno_address.o
+             CC clock_oldops.o
+            C++ MiniIOAccelerator.cpo
              CC adreno_queue.o
-             CC compact_id.o
-            C++ BoardGPUSubmit.cpo
+             CC coalition.o
              CC adreno_memory.o
-             CC core_analytics.o
+            C++ MiniIOMobileFramebufferUserClient.cpo
+            C++ BoardGPU.cpo
              CC audio.o
-            C++ BoardWLAN.cpo
-             CC counter_common.o
-             CC debug.o
              CC virtio_sound.o
+             CC compact_id.o
+             CC core_analytics.o
              CC speaker.o
-            C++ BoardBattery.cpo
-             CC ext_paniclog.o
-            C++ BoardHaptics.cpo
+             CC counter_common.o
+            C++ BoardGPUSubmit.cpo
+             CC debug.o
              CC guard.o
-             CC energy_perf.o
              CC haptic.o
-            C++ BoardBluetooth.cpo
-             CC exception.o
+            C++ BoardWLAN.cpo
+             CC ext_paniclog.o
+             CC energy_perf.o
              CC imu.o
-            C++ BoardMedia.cpo
-             CC exception_policy.o
+             CC exception.o
+            C++ BoardBattery.cpo
+            C++ BoardHaptics.cpo
              CC torch.o
-            C++ MiniFairPlay.cpo
+             CC exception_policy.o
+            C++ BoardBluetooth.cpo
              CC exclaves.o
-             CC exclaves_aoe.o
              CC board.o
+             CC exclaves_aoe.o
+            C++ BoardMedia.cpo
              CC exclaves_boot.o
              CC exclaves_conclave.o
-            C++ MiniIOHIDResource.cpo
              CC exclaves_driverkit.o
              CC exclaves_frame_mint.o
+             CC backlight.o
              CC exclaves_inspection.o
              CC exclaves_log.o
-             CC backlight.o
              CC exclaves_memory.o
+            C++ MiniFairPlay.cpo
              CC exclaves_panic.o
-            C++ MiniAppleKeyStore.cpo
              CC exclaves_resource.o
              CC exclaves_sensor.o
+             CC display_scan.o
              CC exclaves_shared_memory.o
              CC exclaves_storage.o
              CC exclaves_tests.o
-             CC display_scan.o
+            C++ MiniIOHIDResource.cpo
              CC exclaves_upcalls.o
              CC exclaves_xnuproxy.o
              CC extmod_statistics.o
-            C++ MiniIONetworkStack.cpo
              CC bus_watch.o
              CC host.o
              CC thermal.o
-            C++ MiniIOReport.cpo
+            C++ MiniAppleKeyStore.cpo
              CC host_notify.o
              CC camera.o
              CC ipc_clock.o
              CC ipc_host.o
              CC camera_capture.o
-            C++ IOPlatformIO.cpo
+            C++ MiniIONetworkStack.cpo
              CC ipc_kobject.o
              CC camera_sensor.o
-            C++ IOCPU.cpo
-             CC camera_csiphy.o
+            C++ MiniIOReport.cpo
              CC ipc_mig.o
-             CC camera_darwin.o
+             CC camera_csiphy.o
              CC ipc_misc.o
-            C++ IOPlatformActions.cpo
              CC ipc_tt.o
+             CC camera_darwin.o
+            C++ KleeGPU.cpo
+/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/iokit/Kernel/KleeGPU.cpp:1649:4: error: use of undeclared identifier 'MiniIOSurfaceFlushCache'
+ 1649 |                         MiniIOSurfaceFlushCache(s);
+      |                         ^
+1 error generated.
+make[8]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/Makefile:1029: KleeGPU.cpo] Error 1
+make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT'
+make[7]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/makedefs/MakeInc.dir:101: build_all] Error 2
+make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT'
+make[6]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/iokit/conf/Makefile:28: do_all] Error 2
+make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/conf'
+make[5]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/makedefs/MakeInc.dir:101: build_all] Error 2
+make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/conf'
+make[4]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/makedefs/MakeInc.dir:102: build_all_recurse_into_conf] Error 2
+make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
+make[3]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/makedefs/MakeInc.dir:101: build_all_recurse_into_iokit] Error 2
+make[3]: *** Waiting for unfinished jobs....
              CC camera_power.o
-             CC camera_clock.o
-            C++ IONVRAM.cpo
-             CC mic.o
              CC kalloc.o
-             CC wifi.o
+             CC camera_clock.o
+             CC mic.o
              CC kern_apfs_reflock.o
+             CC ktrace_background_notify.o
+             CC wifi.o
+             CC ledger.o
+             CC lock_group.o
              CC wifi_files.o
              CC wifi_log.o
-             CC wifi_memory.o
-             CC ktrace_background_notify.o
-             CC adsp.o
-            C++ IOExtensiblePaniclog.cpo
-             CC ledger.o
-            C++ IODMAController.cpo
-             CC lock_group.o
-             CC image.o
-            C++ IOInterruptController.cpo
-             CC firmware.o
              CC lock_mtx.o
-             CC mdt_loader.o
-            C++ PassthruInterruptController.cpo
-             CC virtio_blk.o
+             CC wifi_memory.o
+             CC adsp.o
              CC lock_ptr.o
-             CC sparse.o
-            C++ IOUserClient.cpo
-             CC sound.o
              CC lock_rw_old.o
-             CC glink.o
+             CC image.o
              CC lock_rw.o
+             CC firmware.o
+             CC mdt_loader.o
+             CC virtio_blk.o
+             CC lock_ticket.o
+             CC sparse.o
+             CC locks.o
+             CC sound.o
+             CC glink.o
+             CC machine.o
              CC ipcc.o
              CC qrtr_router.o
-             CC lock_ticket.o
-             CC qmi_client.o
-             CC locks.o
-            C++ IOKitDebug.cpo
-             CC dms.o
-             CC smmu_space.o
-             CC machine.o
-             CC qmi.o
-            C++ IODataQueue.cpo
-             CC wlfw.o
              CC mk_sp.o
-             CC mpss.o
+             CC qmi_client.o
+             CC dms.o
              CC mk_timer.o
-            C++ IOSharedDataQueue.cpo
+             CC smmu_space.o
              CC mpsc_ring.o
+             CC qmi.o
              CC mpsc_queue.o
-            C++ IOCircularDataQueue.cpo
              CC page_decrypt.o
-             CC rmtfs.o
+             CC wlfw.o
+             CC mpss.o
              CC printf.o
-            C++ Tests.cpo
-             CC servreg.o
-             CC tqftp.o
-             CC uim.o
+             CC rmtfs.o
              CC priority.o
-             CC wds.o
+             CC servreg.o
              CC processor.o
-             CC ipa.o
-             CC ipa_firmware.o
-            C++ TestIOMemoryDescriptor.cpo
-             CC ipa_qmi.o
+             CC tqftp.o
              CC recount.o
+             CC uim.o
+             CC wds.o
              CC restartable.o
+             CC ipa.o
+             CC sched_average.o
+             CC ipa_firmware.o
+             CC sched_amp.o
+             CC ipa_qmi.o
+             CC sched_amp_common.o
+             CC sched_clutch.o
              CC nas.o
              CC cell.o
-             CC sched_average.o
-            C++ TestIOConnectMapMemoryPortLeak45265408.cpo
-             CC sched_amp.o
              CC cellular.o
-             CC sched_amp_common.o
              CC lx.o
-            C++ TestIODeviceMemoryRosetta.cpo
-             CC sched_clutch.o
-            C++ TestIOUserClient2022Entitlements.cpo
              CC sta.o
              CC apfs_check.o
-            C++ TestIOServiceUserNotification.cpo
-            C++ TestIODataQueues.cpo
+             CC sched_common.o
+             CC sched_dualq.o
+             CC sched_prim.o
              CC crc32.o
              CC random.o
-             CC sched_common.o
              CC scanc.o
-            C++ IOStatistics.cpo
              CC strsep.o
-             CC sched_dualq.o
              CC bcd.o
              CC memchr.o
              CC url_encode.o
              CC vfs_attrlist.o
-             CC sched_prim.o
-            C++ IOInterruptAccounting.cpo
-            C++ IOReporter.cpo
-            C++ IOSimpleReporter.cpo
-             CC vfs_bio.o
-            C++ IOStateReporter.cpo
-            C++ IOHistogramReporter.cpo
              CC sched_rt.o
-            C++ IOReportLegend.cpo
-             CC vfs_cache.o
+             CC vfs_bio.o
              CC sfi.o
-            C++ IORTC.cpo
-             CC IOStringFuncs.o
              CC smr.o
-             CC vfs_cluster.o
-            C++ IOUserServer.cpo
+             CC vfs_cache.o
              CC stack.o
+             CC vfs_cluster.o
              CC startup.o
              CC static_if_common.o
              CC sync_sema.o
              CC syscall_subr.o
              CC syscall_sw.o
              CC sysdiagnose.o
-             CC vfs_conf.o
              CC task.o
+             CC vfs_conf.o
              CC vfs_fslog.o
              CC vfs_init.o
-            C++ IOProviderPropertyMerger.cpo
              CC vfs_io_compression_stats.o
-            C++ KernelConfigTables.cpo
-            C++ IOKitBSDInit.cpo
              CC vfs_lookup.o
              CC vfs_subr.o
              CC task_policy.o
-            C++ DINetBootHook.cpo
              CC task_ref.o
-            C++ RootDomainUserClient.cpo
              CC test_lock.o
              CC test_mpsc_queue.o
-            C++ IOPowerConnection.cpo
              CC thread.o
-            C++ IOWatchDogTimer.cpo
              CC vfs_syscalls.o
-            C++ IOPerfControl.cpo
-            C++ IOWorkloadConfig.cpo
              CC thread_act.o
-            C++ IOSkywalkSupport.cpo
              CC thread_call.o
-             CC vfs_support.o
              CC thread_group.o
-            C++ Exclaves.cpo
+             CC vfs_support.o
+             CC thread_policy.o
              CC vfs_utfconv.o
              CC vfs_unicode.o
-            C++ IONVRAMController.cpo
-             CC thread_policy.o
-             CC vfs_vnops.o
-            C++ IOPMrootDomain.cpo
-             CC vfs_xattr.o
              CC thread_test_context.o
+             CC vfs_vnops.o
              CC timeout.o
-             CC vnode_if.o
              CC timer.o
-             CC kpi_vfs.o
+             CC vfs_xattr.o
              CC timer_call.o
+             CC vnode_if.o
+             CC kpi_vfs.o
              CC turnstile.o
-             CC vfs_fsevents.o
              CC ux_handler.o
-            C++ AppleARMSMP.cpo
+             CC vfs_fsevents.o
              CC waitq.o
              CC vfs_cprotect.o
-     LDFILELIST iokit
-make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT'
-make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT'
-make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/conf'
-make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit/conf'
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/iokit'
+             CC work_interval.o
              CC doc_tombstone.o
              CC vfs_disk_conditioner.o
-             CC work_interval.o
-             CC vfs_exclave_fs.o
              CC workload_config.o
-            C++ vfs_exclave_fs_helper.cpo
+             CC vfs_exclave_fs.o
              CC zalloc.o
+            C++ vfs_exclave_fs_helper.cpo
              CC dead_vnops.o
              CC devfs_fdesc_support.o
              CC fifo_vnops.o
              CC spec_vnops.o
              CC devfs_tree.o
              CC devfs_vnops.o
+             CC zalloc_bounds.o
+             CC bsd_kern.o
              CC devfs_vfsops.o
              CC mockfs_fsnode.o
-             CC zalloc_bounds.o
-             CC mockfs_vfsops.o
-             CC bsd_kern.o
-             CC mockfs_vnops.o
              CC remote_time.o
-             CC apfs_deflate.o
+             CC mockfs_vfsops.o
              CC memset_s.o
+             CC mockfs_vnops.o
              CC task_ident.o
-             CC apfs_zbitmap.o
+             CC apfs_deflate.o
              CC socd_client.o
-             CC apfs_lib.o
              CC iotrace.o
              CC clock_server.o
-             CC apfs_compressed.o
+             CC apfs_zbitmap.o
+             CC apfs_lib.o
              CC clock_reply_user.o
              CC exc_user.o
              CC exc_server.o
-             CC apfs_container.o
+             CC apfs_compressed.o
              CC mach_eventlink_server.o
-             CC apfs_dir.o
              CC host_priv_server.o
-             CC apfs_write.o
-             CC apfs_store.o
+             CC apfs_container.o
              CC ktrace_background_user.o
+             CC apfs_dir.o
              CC mach_exc_user.o
-             CC apfs_vfsops.o
+             CC apfs_write.o
              CC mach_exc_server.o
+             CC apfs_store.o
              CC mach_host_server.o
-             CC apfs_vnops.o
+             CC apfs_vfsops.o
              CC mach_notify_user.o
              CC mach_port_server.o
-             CC apfs_node.o
-             CC apfs_w.o
+             CC apfs_vnops.o
              CC mach_vm_server.o
+             CC apfs_node.o
              CC mach_voucher_server.o
-             CC apfs_bt.o
+             CC apfs_w.o
              CC memory_entry_server.o
              CC resource_notify_user.o
-             CC apfs_fsw.o
+             CC apfs_bt.o
              CC restartable_server.o
              CC audit_triggers_user.o
              CC task_access_user.o
+             CC apfs_fsw.o
              CC corpse.o
-             CC apfs_rw.o
              CC kern_cdata.o
              CC kernel_tests.o
+             CC apfs_rw.o
              CC apfs_rw_xattr.o
              CC apfs_rw_clone.o
-             CC apfs_rw_vfsops.o
-             CC ramfs.o
              CC ktest.o
              CC ktest_accessor.o
+             CC apfs_rw_vfsops.o
              CC ktest_emit.o
-             CC ramfs_vnops.o
              CC ktest_global.o
+             CC ramfs.o
              CC pmap_tests.o
-             CC ramfs_xattr.o
              CC ptrauth_data_tests.o
+             CC ramfs_vnops.o
              CC bitmap_test.o
-             CC ramfs_clone.o
-             CC ramfs_vfsops.o
              CC test_thread_call.o
-             CC routefs_ops.o
+             CC ramfs_xattr.o
              CC vfp_state_test.o
-             CC decmpfs.o
+             CC ramfs_clone.o
              CC vm_parameter_validation_kern.o
+             CC ramfs_vfsops.o
+             CC routefs_ops.o
+             CC decmpfs.o
              CC net_stubs.o
              CC bpf.o
              CC bpf_filter.o
@@ -1400,54 +1367,54 @@ make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
              CC bcopy_test.o
              CC telemetry_notification_user.o
              CC bank.o
-             CC if.o
              CC atm.o
              CC coalition_notification_user.o
              CC sysdiagnose_notification_user.o
              CC vfs_nspace_user.o
              CC iocompressionstats_notification_user.o
+             CC if.o
              CC memory_error_notification_user.o
              CC doubleagent_mig_user.o
              CC processor_server.o
              CC processor_set_server.o
-             CC init.o
              CC task_server.o
-             CC dlil.o
+             CC init.o
              CC thread_act_server.o
+             CC dlil.o
              CC vm32_map_server.o
              CC mach_test_upcall_user.o
              CC analytics.o
-             CC dlil_ctl.o
              CC vm_sanitize_telemetry.o
              CC bsd_vm.o
-             CC dlil_input.o
+             CC dlil_ctl.o
              CC vm_compressor.o
+             CC dlil_input.o
              CC dlil_output.o
              CC dlil_subr.o
              CC vm_compressor_pager.o
-             CC dlil_sysctl.o
              CC vm_compressor_backing_store.o
+             CC dlil_sysctl.o
              CC ether_if_module.o
-             CC ether_inet_pr_module.o
              CC vm_compressor_algorithms.o
-             CC ether_inet6_pr_module.o
              CC lz4.o
+             CC ether_inet_pr_module.o
              CC vm_phantom_cache.o
-             CC if_loop.o
+             CC ether_inet6_pr_module.o
              CC device_vm.o
+             CC if_loop.o
+             CC memory_object.o
              CC if_mib.o
              CC if_fake.o
-             CC memory_object.o
              CC vm_debug.o
              CC vm_fault.o
              CC if_headless.o
              CC if_redirect.o
              CC multicast_list.o
              CC ndrv.o
-             CC radix.o
              CC vm_init.o
-             CC raw_cb.o
+             CC radix.o
              CC vm_kern.o
+             CC raw_cb.o
              CC raw_usrreq.o
              CC route.o
              CC vm_map.o
@@ -1456,14 +1423,14 @@ make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
              CC ntstat.o
              CC net_perf.o
              CC if_ports_used.o
+             CC vm_map_store.o
              CC if_low_power_mode.o
              CC kpi_interface.o
-             CC vm_map_store.o
              CC kpi_protocol.o
+             CC vm_memory_entry.o
              CC kpi_interfacefilter.o
              CC net_str_id.o
              CC if_utun.o
-             CC vm_memory_entry.o
              CC vm_memtag.o
              CC vm_object.o
              CC if_ipsec.o
@@ -1471,8 +1438,8 @@ make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
              CC vm_pageout.o
              CC vm_pmap.o
              CC vm_purgeable.o
-             CC necp_client.o
              CC vm_reclaim.o
+             CC necp_client.o
              CC vm_resident.o
              CC vm_mteinfo.o
              CC vm_mte_tests.o
@@ -1483,16 +1450,16 @@ make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
              CC trie_utility.o
              CC vm_dyld_pager.o
              CC if_pflog.o
-             CC nat464_utils.o
              CC vm_swapfile_pager.o
-             CC pf.o
+             CC nat464_utils.o
              CC vm_tests.o
+             CC pf.o
              CC vm_upl.o
              CC vm_user.o
              CC vm32_user.o
              CC vm_sanitize.o
-             CC pf_if.o
              CC vm_sanitize_error_compat.o
+             CC pf_if.o
              CC vm_entry_lock.o
              CC pf_ioctl.o
              CC vm_stackshot_utils.o
@@ -1501,8 +1468,8 @@ make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
              CC pf_osfp.o
              CC pf_pbuf.o
              CC pf_ruleset.o
-             CC pf_table.o
              CC vm_test_utils.o
+             CC pf_table.o
              CC iokit_rpc.o
              CC device_server.o
              CC iptap.o
@@ -1511,228 +1478,228 @@ make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
              CC kext_alloc.o
              CC droptap.o
              CC kmod.o
-             CC if_llreach.o
              CC subrs.o
-             CC flowhash.o
+             CC if_llreach.o
              CC kperf.o
+             CC flowhash.o
              CC siphash.o
-             CC flowadv.o
              CC action.o
-             CC content_filter.o
+             CC flowadv.o
              CC callstack.o
+             CC content_filter.o
              CC pet.o
              CC thread_samplers.o
              CC task_samplers.o
              CC meminfo.o
              CC kptimer.o
-             CC content_filter_crypto.o
              CC kdebug_trigger.o
-             CC packet_mangler.o
+             CC content_filter_crypto.o
              CC lazy.o
-             CC nwk_wq.o
+             CC packet_mangler.o
              CC kpc_common.o
-             CC skmem_sysctl.o
+             CC nwk_wq.o
              CC serial_general.o
-             CC restricted_in_port.o
+             CC skmem_sysctl.o
              CC serial_console.o
-             CC kctl_test.o
+             CC restricted_in_port.o
              CC video_scroll.o
-             CC net_thread_marks.o
+             CC kctl_test.o
              CC video_console.o
+             CC net_thread_marks.o
              CC classq.o
              CC classq_subr.o
              CC telemetry.o
              CC classq_util.o
              CC classq_fq_codel.o
              CC trap_telemetry.o
-             CC pktsched.o
              CC bootprofile.o
+             CC pktsched.o
              CC cc_clear.o
              CC cc_cmp_safe.o
-             CC pktsched_fq_codel.o
              CC cc_abort.o
              CC cc_try_abort.o
              CC cc_dit.o
+             CC pktsched_fq_codel.o
              CC cccbc.o
              CC ccdrbg.o
              CC ccdrbg_nisthmac.o
              CC ccdigest_init.o
              CC ccdigest_update.o
              CC ccgcm.o
-             CC pktsched_netem.o
              CC ccmode_gcm_gf_mult.o
+             CC pktsched_netem.o
              CC ccmode_gcm_mult_h.o
              CC cchkdf.o
-             CC pktsched_ops.o
              CC cchmac.o
              CC cchmac_init.o
-             CC kpi_aop.o
              CC cchmac_update.o
              CC cchmac_final.o
+             CC pktsched_ops.o
              CC ccdigest_final_64be.o
-             CC cpu_in_cksum_gen.o
              CC ccsha256_di.o
+             CC kpi_aop.o
              CC ccsha256_initial_state.o
              CC ccsha256_K.o
-             CC in_cksum.o
              CC ccsha256_ltc_compress.o
              CC ccsha256_ltc_di.o
              CC ccsha512_di.o
-             CC igmp.o
+             CC cpu_in_cksum_gen.o
              CC ccsha512_initial_state.o
              CC ccsha512_K.o
+             CC in_cksum.o
              CC ccsha512_ltc_compress.o
              CC ccsha512_ltc_di.o
              CC prng_random.o
+             CC igmp.o
              CC entropy.o
              CC mc_digests.o
-             CC in.o
              CC mc_provider.o
              CC mc_aes.o
-             CC dhcp_options.o
+             CC in.o
              CC mc_chacha.o
              CC mc_cpu.o
-             CC in_arp.o
              CC mc_aes_block.o
+             CC dhcp_options.o
              CC mc_aes_xts.o
+             CC in_arp.o
              CC mc_ghash.o
-             CC in_mcast.o
              CC mc_aes_gcm.o
              CC mc_poly1305.o
+             CC in_mcast.o
              CC mc_chachapoly.o
              CC mc_sha_arm.o
              CC vm_apple_protect.o
-             CC in_pcb.o
              CC pmap.o
+             CC in_pcb.o
              CC in_pcblist.o
              CC in_proto.o
              CC in_rmx.o
              CC in_stat.o
              CC in_tclass.o
-             CC ip_dummynet.o
              CC pmap_cs.o
              CC pmap_data.o
-             CC ip_icmp.o
+             CC ip_dummynet.o
              CC pmap_iommu.o
              CC pmap_misc.o
-             CC ip_id.o
+             CC ip_icmp.o
              CC pmap_ppl_interface.o
-             CC ip_input.o
              CC bsd_arm64.o
+             CC ip_id.o
              CC machdep_call.o
+             CC ip_input.o
        GENASSYM /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/osfmk/arm64/genassym.c
              AS WKdmDecompress_16k.o
-             CC ip_output.o
              AS WKdmCompress_16k.o
              AS WKdmDecompress_4k.o
              AS WKdmCompress_4k.o
              AS WKdmData.o
              AS lz4_decode_arm64.o
              AS lz4_encode_arm64.o
+             CC ip_output.o
              AS bcopy.o
              AS bzero.o
              CC caches.o
-             CC inp_log.o
              AS caches_asm.o
-             CC raw_ip.o
              CC copyio.o
+             CC inp_log.o
              CC cpu.o
-             CC tcp_cache.o
+             CC raw_ip.o
              CC cpu_common.o
-             CC tcp_input.o
              CC cpuid.o
+             CC tcp_cache.o
              AS data.o
              CC dbgwrap.o
+             CC tcp_input.o
              CC arm_timer.o
              CC arm_init.o
              CC arm_vm_init.o
-             CC tcp_output.o
              CC arm64_hypercall.o
              CC io_map.o
              CC loose_ends.o
+             CC tcp_output.o
              CC locks_arm.o
              AS locore.o
-             CC tcp_sack.o
              AS iofilter_asm.o
              CC iofilter.o
              AS gxf_exceptions.o
              CC lowmem_vectors.o
-             CC tcp_subr.o
              CC sleh.o
+             CC tcp_sack.o
+             CC tcp_subr.o
              AS start.o
              AS pinst.o
              AS cswitch.o
              CC machine_cpuid.o
              CC machine_routines_common.o
-             CC tcp_timer.o
              CC machine_routines.o
-             CC tcp_usrreq.o
+             CC tcp_timer.o
              AS machine_routines_asm.o
              CC machine_task.o
              CC machine_routines_apple.o
-             CC tcp_cc.o
+             CC tcp_usrreq.o
              CC pal_routines.o
              CC preemption_disable.o
-             CC tcp_newreno.o
              AS memcmp_zero.o
              AS strnlen.o
-             CC tcp_cubic.o
              AS strncmp.o
              CC model_dep.o
-             CC tcp_prague.o
+             CC tcp_cc.o
+             CC tcp_newreno.o
              CC pcb.o
+             CC tcp_cubic.o
+             CC rtclock.o
+             CC tcp_prague.o
+             CC status.o
              CC tcp_pacing.o
              CC cbrtf.o
-             CC rtclock.o
-             CC tcp_ledbat.o
-             CC status.o
-             CC tcp_rledbat.o
-             CC tcp_rack.o
              CC status_shared.o
+             CC tcp_ledbat.o
              CC commpage.o
-             CC tcp_syncookie.o
+             CC tcp_rledbat.o
              CC kdp_machdep.o
-             CC tcp_log.o
+             CC tcp_rack.o
              CC kdp_vm.o
-             CC tcp_sysctls.o
+             CC tcp_syncookie.o
              CC platform_tests.o
-             CC tcp_ccdbg.o
-             CC udp_log.o
+             CC tcp_log.o
              AS platform_tests_asm.o
+             CC tcp_sysctls.o
              CC alternate_debugger.o
-             CC udp_usrreq.o
+             CC tcp_ccdbg.o
              AS alternate_debugger_asm.o
              CC machine_remote_time.o
+             CC udp_log.o
              CC mte.o
              CC vm_mte_compress.o
              CC sme.o
+             CC udp_usrreq.o
              CC static_if.o
              AS sha256_compress_arm64.o
              CC x86_64_compat.o
-             CC ip_ecn.o
              CC counter.o
-             CC ip_encap.o
              CC kernelsupport.o
              CC generic_arm64_support.o
-             CC kpi_ipfilter.o
              CC loader_return.o
-             CC flow_divert.o
+             CC ip_ecn.o
+             CC ip_encap.o
              CC loader_log.o
              CC heartbeat.o
+             CC kpi_ipfilter.o
              CC user_stacks.o
+             CC flow_divert.o
              CC user_exception_trace.o
              CC gic_v3_irq.o
-             CC mp_proto.o
              CC psci_smp.o
-             CC mp_pcb.o
              CC a64emu.o
-             CC mptcp.o
+             CC mp_proto.o
              CC prof.o
-             CC mptcp_subr.o
+             CC mp_pcb.o
              CC vm_bsd.o
+             CC mptcp.o
              CC ecc_init.o
              CC ecc_logging.o
              CC memory_error_logging.o
+             CC mptcp_subr.o
      LDFILELIST osfmk
 make[8]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT'
 make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT'
@@ -2043,25 +2010,6 @@ make[7]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-buil
 make[6]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/conf'
 make[5]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd/conf'
 make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837/bsd'
-make[4]: Entering directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[4]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
-             CC lastkerneldataconst.o
-             CC lastkernelconstructor.o
-             CC nonlto.o
-             CC version.o
-             LD mach.development.bcm2837.unstripped.noctf
-Undefined symbols for architecture arm64:
-  "_klee_gpu_start", referenced from:
-      _darwin_drivers_init in drivers.o
-  "_klee_usbmux_iokit", referenced from:
-      _mtu3_usb_thread in drivers.o
-  "_klee_usbmux_iokit_published", referenced from:
-      _mtu3_usb_thread in drivers.o
-ld: symbol(s) not found for architecture arm64
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[4]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/makedefs/MakeInc.kernel:236: /home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837//mach.development.bcm2837.unstripped.noctf] Error 1
-make[4]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
-make[3]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/makedefs/MakeInc.dir:101: build_all] Error 2
 make[3]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/BUILD/obj/DEVELOPMENT_ARM64_BCM2837'
 make[2]: *** [/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin/makedefs/MakeInc.top:540: build_all_bootstrap_DEVELOPMENT^ARM64^BCM2837] Error 2
 make[2]: Leaving directory '/home/runner/work/klee-hakios-build/klee-hakios-build/xnu-12377-darwin'
