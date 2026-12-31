@@ -116,7 +116,8 @@ jobs:
           sed -i 's/u"logdump"/u"expdb"/' kernel-src/arch/arm64/boot/src/conventions.h
           grep -n 'LOG_PARTITION' kernel-src/arch/arm64/boot/src/conventions.h
           git -C kernel-src apply "$GITHUB_WORKSPACE/klee-loader-hold.patch"
-          sed -i 's/"touchscreen=0"/"touchscreen=0", "hakios_free_hot=0"/' "$GITHUB_WORKSPACE/klee/board.dts"
+          git -C kernel-src apply "$GITHUB_WORKSPACE/klee-kernel-pstore.patch"
+          sed -i 's/"touchscreen=0"/"touchscreen=0", "hakios_free_hot=0", "klee_pstore=1"/' "$GITHUB_WORKSPACE/klee/board.dts"
           # md0 is the APFS test root built by the rootfs job. The loader's RAMDisk
           # range configures the memory device; APFS then supplies /sbin/launchd.
           grep -n 'bootargs' "$GITHUB_WORKSPACE/klee/board.dts" | head -1
