@@ -1,9 +1,13 @@
 name: build-klee
 
-# Cloud build of the HakiOS boot images for POCO X8 Pro (klee, MT6899):
-#   boot.img (64 MiB, slot B) + init_boot.img (8 MiB) + u-boot + loader.efi
-# Sources: oosexgang/hakios-xnu-kernel@common, galanosmits-oss/hakios-klee (device package),
-#          u-boot v2026.07 + klee profile, theos/sdks (iPhoneOS16.5.sdk), LineageOS avb (avbtool + test key).
+# Cloud build of the HakiOS boot images for POCO X8 Pro / Redmi Turbo 5 (klee, MT6999).
+# Sources (2026-12-30 base, the one with real klee drivers):
+#   kernel : Nagendra9Kumar/hakios-xnu-kernel @ klee  (Novatek NT38771 touch, MT6363 keys, UFS HS,
+#            cpufreq, Mali-G720 CSF v3.6 + Metal plugin, MTU3 USB CDC-ACM log console + usbmux)
+#   device : Nagendra9Kumar/hakios-klee        @ main  (board.dts, soc.dtsi, U-Boot klee profile, mkimages.py)
+#   u-boot : v2026.07 + the klee profile files from the device package + cmd/hakios glue patch
+#   rootfs : tools/qemu-root.sh of the kernel branch (static-launchd APFS test root, nothing of Apple's)
+# Output : build-<run_number> release with boot.img, init_boot.img, sha256.txt, klee.payload, loader.efi
 
 on:
   push:
@@ -17,19 +21,28 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Install the Mach-O toolchain
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang lld python3
+      - name: Install clang-20 / lld-20
+        run: |
+          set -e
+          sudo apt-get update
+          if ! sudo apt-get install -y --no-install-recommends clang-20 lld-20 llvm-20; then
+            curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
+            . /etc/os-release
+            echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/${VERSION_CODENAME}/ llvm-toolchain-${VERSION_CODENAME}-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
+            sudo apt-get update
+            sudo apt-get install -y clang-20 lld-20 llvm-20
+          fi
+          ls -l /usr/lib/llvm-20/bin/clang /usr/lib/llvm-20/bin/ld64.lld
 
-      - name: Fetch the rootfs sources
-        run: git clone --depth 1 -b common https://github.com/oosexgang/hakios-xnu-kernel.git kernel-src
+      - name: Fetch the kernel sources (Nagendra9Kumar/hakios-xnu-kernel@klee)
+        run: git clone --depth 1 -b klee https://github.com/Nagendra9Kumar/hakios-xnu-kernel.git kernel-src
 
-      - name: Build the static-launchd APFS root
+      - name: Build the static-launchd APFS test root
         run: |
           set -o pipefail
           mkdir -p out
           {
-            ls -l /usr/bin/clang /usr/bin/ld64.lld
-            XNU_CLANG_DIR=/usr/bin kernel-src/tools/qemu-root.sh out/root.apfs
+            XNU_CLANG_DIR=/usr/lib/llvm-20/bin kernel-src/tools/qemu-root.sh out/root.apfs
             ls -la out/root.apfs
           } 2>&1 | tee rootfs-build.log
 
@@ -37,18 +50,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: klee-test-rootfs
-          path: out/root.apfs
-
-      - name: Publish the rootfs and its build log
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          assets=(rootfs-build.log)
-          [ ! -f out/root.apfs ] || assets+=(out/root.apfs)
-          gh release create "rootfs-${{ github.run_number }}" "${assets[@]}" \
-            --title "klee test rootfs ${{ github.run_number }}" \
-            --notes "Static-launchd APFS test root and its build log" || true
+          path: |
+            out/root.apfs
+            rootfs-build.log
 
   build:
     needs: rootfs
@@ -84,7 +88,7 @@ jobs:
               build-essential git curl ca-certificates python3 python3-pyelftools \
               xz-utils flex bison m4 autoconf automake gawk \
               zlib1g-dev libssl-dev liblzma-dev libgnutls28-dev uuid-dev swig bc \
-              device-tree-compiler gcc-aarch64-linux-gnu
+              device-tree-compiler gcc-aarch64-linux-gnu liblz4-1
             if ! sudo apt-get install -y clang-20 lld-20 llvm-20; then
               curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
               . /etc/os-release
@@ -100,8 +104,10 @@ jobs:
           set -e -o pipefail
           mkdir -p "$GITHUB_WORKSPACE/logs"
           (
-            git clone --depth 1 -b common https://github.com/oosexgang/hakios-xnu-kernel.git kernel-src
-            git clone --depth 1 https://github.com/galanosmits-oss/hakios-klee.git klee
+            git clone --depth 1 -b klee https://github.com/Nagendra9Kumar/hakios-xnu-kernel.git kernel-src
+            git clone --depth 1 -b main https://github.com/Nagendra9Kumar/hakios-klee.git klee
+            echo "kernel-src $(git -C kernel-src rev-parse HEAD)"
+            echo "klee       $(git -C klee rev-parse HEAD)"
             git clone --depth 1 --branch v2026.07 https://github.com/u-boot/u-boot.git u-boot
             git -C u-boot rev-parse HEAD
             git clone --depth 1 https://github.com/LineageOS/android_external_avb.git avb
@@ -110,18 +116,20 @@ jobs:
             du -sh sdks/iPhoneOS16.5.sdk
           ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/fetch.log" | tail -20
 
-      - name: Patch loader log partition (klee has no logdump; use expdb)
+      - name: "Board boot arguments (test boot + usb_log=1 CDC-ACM live console)"
         run: |
           set -e
-          sed -i 's/u"logdump"/u"expdb"/' kernel-src/arch/arm64/boot/src/conventions.h
-          grep -n 'LOG_PARTITION' kernel-src/arch/arm64/boot/src/conventions.h
-          git -C kernel-src apply "$GITHUB_WORKSPACE/klee-loader-hold.patch"
-          git -C kernel-src apply "$GITHUB_WORKSPACE/klee-kernel-pstore.patch"
-          sed -i 's/"touchscreen=0"/"touchscreen=0", "hakios_free_hot=0", "klee_pstore=1"/' "$GITHUB_WORKSPACE/klee/board.dts"
-          # md0 is the APFS test root built by the rootfs job. The loader's RAMDisk
-          # range configures the memory device; APFS then supplies /sbin/launchd.
-          grep -n 'bootargs' "$GITHUB_WORKSPACE/klee/board.dts" | head -1
-          grep -q '"rd=md0"' "$GITHUB_WORKSPACE/klee/board.dts"
+          grep -n 'bootargs' klee/board.dts
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('klee/board.dts')
+          s = p.read_text()
+          assert '"touchscreen=1"' in s, 'board.dts bootargs not in expected shape'
+          if '"usb_log=1"' not in s:
+              s = s.replace('"touchscreen=1"', '"touchscreen=1", "usb_log=1"')
+          p.write_text(s)
+          PY
+          grep -n 'bootargs' klee/board.dts
 
       - name: Install theos toolchain (cctools ld64)
         run: |
@@ -145,11 +153,13 @@ jobs:
           clang --version | head -1
           mkdir -p "$GITHUB_WORKSPACE/logs"
           if ! make phone FROM="$GITHUB_WORKSPACE/klee" DEVICE=klee 2>&1 | tee "$GITHUB_WORKSPACE/logs/kernel.log" | tail -80; then
-            cp -f "$GITHUB_WORKSPACE"/xnu-12377-hakios-deps/*.log "$GITHUB_WORKSPACE/logs/" 2>/dev/null || true
-            cp -f "$GITHUB_WORKSPACE"/xnu-12377-hakios-deps/stage1*.log "$GITHUB_WORKSPACE/logs/" 2>/dev/null || true
+            cp -f "$GITHUB_WORKSPACE"/xnu-12377-darwin-deps/*.log "$GITHUB_WORKSPACE/logs/" 2>/dev/null || true
+            cp -f "$GITHUB_WORKSPACE"/xnu-12377-darwin-deps/stage1*.log "$GITHUB_WORKSPACE/logs/" 2>/dev/null || true
+            cp -f "$GITHUB_WORKSPACE"/logs/*.log "$GITHUB_WORKSPACE/logs/" 2>/dev/null || true
             exit 1
           fi
-          ls -la arch/arm64/boot/loader.efi build/images/klee/
+          ls -la build/images/klee/ arch/arm64/boot/loader.efi
+          cat build/images/klee/manifest.json
 
       - name: Build U-Boot for klee
         working-directory: u-boot
@@ -164,11 +174,10 @@ jobs:
           ls -la u-boot.bin u-boot.dtb
           xxd -s 0x38 -l 4 u-boot.bin
 
-      - name: Pack slot-B images (AVB footer, AOSP test key)
+      - name: Pack slot-B images (test rootfs as payload ramdisk, AVB footer, AOSP test key)
         run: |
           set -e -o pipefail
           mkdir -p out
-          cp rootfs/root.apfs out/root.apfs
           python3 - <<'PY'
           import struct
           from pathlib import Path
@@ -191,8 +200,10 @@ jobs:
           body = b''.join(struct.pack('<16sII', n, len(d), 0) + d + b'\0' * (-len(d) % 16)
                           for n, d in entries) + b'\0' * 24
           path.write_bytes(struct.pack('<II', magic, len(body)) + body)
-          print(f'payload with APFS rootfs: {len(root)} root bytes, {len(body) + 8} payload bytes')
+          print(f'payload with test root: {len(root)} root bytes, {len(body) + 8} payload bytes')
           PY
+          cp kernel-src/build/images/klee/klee.payload out/klee.payload
+          cp kernel-src/arch/arm64/boot/loader.efi out/loader.efi
           python3 klee/tools/mkimages.py \
             --u-boot u-boot/u-boot.bin \
             --dtb u-boot/u-boot.dtb \
@@ -204,7 +215,8 @@ jobs:
             --avb-key avb/test/data/testkey_rsa4096.pem \
             2>&1 | tee "$GITHUB_WORKSPACE/logs/pack.log"
           ls -la out
-          sha256sum out/* u-boot/u-boot.bin kernel-src/arch/arm64/boot/loader.efi kernel-src/build/images/klee/klee.payload | tee "$GITHUB_WORKSPACE/logs/sha256.txt"
+          sha256sum out/boot.img out/init_boot.img out/klee.payload out/loader.efi \
+            u-boot/u-boot.bin kernel-src/arch/arm64/boot/loader.efi | tee "$GITHUB_WORKSPACE/logs/sha256.txt"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -213,25 +225,31 @@ jobs:
           path: |
             out/boot.img
             out/init_boot.img
-            out/root.apfs
+            out/klee.payload
+            out/loader.efi
             u-boot/u-boot.bin
             u-boot/u-boot.dtb
-            kernel-src/arch/arm64/boot/loader.efi
             logs/sha256.txt
+            logs/kernel.log
+            logs/uboot.log
+            logs/pack.log
 
       - name: Release assets
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "build-${{ github.run_number }}" out/boot.img out/init_boot.img out/root.apfs logs/sha256.txt \
-            --title "klee slot-B build ${{ github.run_number }}" --notes "boot.img / init_boot.img for slot B; sha256 in sha256.txt" || true
+          gh release create "build-${{ github.run_number }}" \
+            out/boot.img out/init_boot.img out/klee.payload out/loader.efi logs/sha256.txt logs/kernel.log logs/uboot.log logs/pack.log \
+            --title "klee slot-B build ${{ github.run_number }}" \
+            --notes "Nagendra9Kumar/hakios-xnu-kernel@klee + hakios-klee@main; boot.img / init_boot.img for slot B; static-launchd test root as payload ramdisk; usb_log=1 CDC-ACM console."
 
       - name: Publish failure logs
         if: failure()
         run: |
           mkdir -p logs
-          cp -f "$GITHUB_WORKSPACE"/xnu-12377-hakios-deps/*.log logs/ 2>/dev/null || true
+          cp -f "$GITHUB_WORKSPACE"/xnu-12377-darwin-deps/*.log logs/ 2>/dev/null || true
+          cp -f "$GITHUB_WORKSPACE"/rootfs/rootfs-build.log logs/ 2>/dev/null || true
           ls -la logs || true
           git config user.email "ci@users.noreply.github.com"
           git config user.name "ci"
