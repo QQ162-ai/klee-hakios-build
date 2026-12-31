@@ -1,12 +1,12 @@
 Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
-Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
 Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
 Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
 Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
 Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
-Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
-Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1040 kB]
-Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [962 kB]
+Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [962 kB]
+Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1040 kB]
 Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
 Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
 Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1762 kB]
@@ -25,7 +25,7 @@ Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Pa
 Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [467 kB]
 Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [46.0 kB]
 Get:27 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.3 kB]
-Fetched 15.0 MB in 1s (10.1 MB/s)
+Fetched 15.0 MB in 1s (12.3 MB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -155,7 +155,7 @@ Get:62 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 liblzma-d
 Get:63 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 python3-pyelftools all 0.30-1 [118 kB]
 Get:64 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 uuid-dev amd64 2.39.3-9ubuntu6.7 [33.5 kB]
 Preconfiguring packages ...
-Fetched 58.8 MB in 1s (82.8 MB/s)
+Fetched 58.8 MB in 1s (73.0 MB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 129789 files and directories currently installed.)
 Preparing to unpack .../bsdutils_1%3a2.39.3-9ubuntu6.7_amd64.deb ...
 Unpacking bsdutils (1:2.39.3-9ubuntu6.7) over (1:2.39.3-9ubuntu6.6) ...
@@ -418,7 +418,7 @@ Service restarts being deferred:
 No containers need to be restarted.
 
 User sessions running outdated binaries:
- runner @ user manager service: systemd[1303]
+ runner @ user manager service: systemd[992]
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Reading package lists...
@@ -530,7 +530,7 @@ Get:63 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libffi-dev amd64 
 Get:64 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 llvm-20-tools amd64 1:20.1.2-0ubuntu1~24.04.3 [515 kB]
 Get:65 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 llvm-20-dev amd64 1:20.1.2-0ubuntu1~24.04.3 [50.7 MB]
 Preconfiguring packages ...
-Fetched 270 MB in 5s (50.6 MB/s)
+Fetched 270 MB in 6s (44.1 MB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 130771 files and directories currently installed.)
 Preparing to unpack .../libc6-dev_2.39-0ubuntu8.14_amd64.deb ...
 Unpacking libc6-dev:amd64 (2.39-0ubuntu8.14) over (2.39-0ubuntu8.12) ...
@@ -779,7 +779,7 @@ Service restarts being deferred:
 No containers need to be restarted.
 
 User sessions running outdated binaries:
- runner @ user manager service: systemd[1303]
+ runner @ user manager service: systemd[992]
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
