@@ -1,0 +1,2 @@
+mkapfs.py: /home/runner/work/klee-hakios-build/klee-hakios-build/out/root.apfs: 1024 blocks of 4096 bytes, 894 free
+-rw-r--r-- 1 runner runner 4194304 Dec 31 05:29 out/root.apfs
