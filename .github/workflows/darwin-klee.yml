@@ -1,0 +1,278 @@
+name: darwin-klee
+
+# Full iOS 27.2 (24B119) userland for klee: downloads the owner's iPhone12,1 IPSW from Apple's CDN into the
+# runner only (never committed, never released), unpacks it, builds the identity-bearing loader, the small
+# /darwin image + flashboot image and a trimmed system27 image that fits the free tail of the phone's super
+# partition (slot-B experiment; super 8704 MiB .. 12288 MiB is unused by ColorOS' logical partitions).
+#
+# Output: workflow artifacts only (1 day retention): boot.img, init_boot.img, system27.apfs, root26-darwin.apfs.
+#
+# Kernel tweak: darwin slice offsets 7680/4544 MiB -> 8704/3520 MiB (klee's default slice would overwrite
+# ColorOS' my_stock_a which ends at 8632.6 MiB on this phone).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/darwin-klee.yml'
+      - 'darwin/**'
+
+permissions:
+  contents: read
+
+env:
+  IPSW_URL: https://updates.cdn-apple.com/2026FallFCS/22a2de9b-5ef9-44b7-9ace-62f861167fd8/iPhone12,1_27.2_24B119_Restore.ipsw
+
+jobs:
+  darwin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          swap-storage: true
+
+      - name: Install packages
+        run: |
+          set -e -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/logs"
+          (
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends \
+              build-essential git curl ca-certificates unzip aria2 cmake pkg-config \
+              python3 python3-pip python3-pyelftools python3-cryptography \
+              xz-utils flex bison m4 autoconf automake gawk \
+              zlib1g-dev libssl-dev liblzma-dev libgnutls28-dev uuid-dev swig bc \
+              device-tree-compiler gcc-aarch64-linux-gnu liblz4-1 7zip
+            if ! sudo apt-get install -y clang-20 lld-20 llvm-20; then
+              curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
+              . /etc/os-release
+              echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/${VERSION_CODENAME}/ llvm-toolchain-${VERSION_CODENAME}-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
+              sudo apt-get update
+              sudo apt-get install -y clang-20 lld-20 llvm-20
+            fi
+            7z 2>&1 | head -3 || true
+            python3 -c "import cryptography; print('cryptography', cryptography.__version__)"
+          ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/install.log" | tail -30
+
+      - name: Build liblzfse.so
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/lzfse/lzfse.git /tmp/lzfse
+          cc -O2 -fPIC -shared -DNDEBUG -D_POSIX_C_SOURCE -std=c99 \
+            -o /tmp/liblzfse.so \
+            /tmp/lzfse/src/lzfse_encode.c /tmp/lzfse/src/lzfse_decode.c \
+            /tmp/lzfse/src/lzfse_encode_base.c /tmp/lzfse/src/lzfse_decode_base.c \
+            /tmp/lzfse/src/lzvn_encode_base.c /tmp/lzfse/src/lzvn_decode_base.c \
+            /tmp/lzfse/src/lzfse_fse.c
+          ls -la /tmp/liblzfse.so
+
+      - name: Fetch sources
+        run: |
+          set -e -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/logs"
+          (
+            git clone --depth 1 -b klee https://github.com/Nagendra9Kumar/hakios-xnu-kernel.git kernel-src
+            git clone --depth 1 -b main https://github.com/Nagendra9Kumar/hakios-klee.git klee
+            echo "kernel-src $(git -C kernel-src rev-parse HEAD)"
+            echo "klee       $(git -C klee rev-parse HEAD)"
+            git clone --depth 1 --branch v2026.07 https://github.com/u-boot/u-boot.git u-boot
+            git -C u-boot rev-parse HEAD
+            git clone --depth 1 https://github.com/LineageOS/android_external_avb.git avb
+            git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git sdks
+            git -C sdks sparse-checkout set iPhoneOS16.5.sdk
+            du -sh sdks/iPhoneOS16.5.sdk
+          ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/fetch.log" | tail -12
+
+      - name: Install theos toolchain (cctools ld64)
+        run: |
+          set -e
+          mkdir -p "$HOME/theos/toolchain"
+          curl -fsSL -o /tmp/iostc.tar.xz https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz
+          tar -xJf /tmp/iostc.tar.xz -C "$HOME/theos/toolchain"
+          ls "$HOME/theos/toolchain/linux/iphone/bin" | head -40
+          if [ -x "$HOME/theos/toolchain/linux/iphone/bin/ld" ]; then echo CCTOOLS_LD_PRESENT; else echo NO_CCTOOLS_LD; fi
+
+      - name: Download IPSW (aria2c, 16 connections)
+        run: |
+          set -e -o pipefail
+          aria2c -x16 -s16 -k1M --file-allocation=none --summary-interval=30 \
+            -d "$GITHUB_WORKSPACE" -o ipsw.ipsw "$IPSW_URL"
+          ls -la "$GITHUB_WORKSPACE/ipsw.ipsw"
+
+      - name: Patch kernel super-tail slices for this phone (8704 MiB / 3520 MiB)
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('kernel-src/drivers/storage/ufs.c')
+          s = p.read_text()
+          s2 = s.replace('uint64_t off_sys = (7680ULL << 20) / 4096U;', 'uint64_t off_sys = (8704ULL << 20) / 4096U;')
+          s2 = s2.replace('uint64_t len_sys = (4544ULL << 20) / 4096U;', 'uint64_t len_sys = (3520ULL << 20) / 4096U;')
+          assert s2 != s and s2.count('8704ULL << 20') == 1 and s2.count('3520ULL << 20') == 1, 'slice pattern not found'
+          p.write_text(s2)
+          PY
+          grep -n "8704ULL\|3520ULL\|12224ULL" kernel-src/drivers/storage/ufs.c
+
+      - name: Unpack IPSW into ios27 (nothing of Apple's leaves this runner)
+        env:
+          LZFSE_LIB: /tmp/liblzfse.so
+        run: |
+          set -o pipefail
+          cd kernel-src
+          bash darwin/tools/unpack.sh "$GITHUB_WORKSPACE/ipsw.ipsw" "$GITHUB_WORKSPACE/ios27" 2>&1 | tee "$GITHUB_WORKSPACE/logs/unpack.log"
+          rm -f "$GITHUB_WORKSPACE/ipsw.ipsw"
+          ls -la "$GITHUB_WORKSPACE/ios27"
+          du -sh "$GITHUB_WORKSPACE/ios27"/*
+
+      - name: Build kernel, loader (with IPSW identity) and payload
+        working-directory: kernel-src
+        env:
+          XNU_CLANG_DIR: /usr/lib/llvm-20/bin
+          DARWIN_SDK: ${{ github.workspace }}/sdks/iPhoneOS16.5.sdk
+          THEOS: /home/runner/theos
+          TOOLCHAIN: cctools
+          IOS: ${{ github.workspace }}/ios27
+          LOADER_CFLAGS: -DPAYLOAD_BASE=0xAC000000ULL -DPAYLOAD_MAX_SIZE=0x04000000ULL
+        run: |
+          set -o pipefail
+          export PATH="/usr/lib/llvm-20/bin:$PATH"
+          if ! make phone FROM="$GITHUB_WORKSPACE/klee" DEVICE=klee 2>&1 | tee "$GITHUB_WORKSPACE/logs/kernel.log" | tail -60; then
+            cp -f "$GITHUB_WORKSPACE"/xnu-12377-darwin-deps/*.log "$GITHUB_WORKSPACE/logs/" 2>/dev/null || true
+            exit 1
+          fi
+          if grep -q placeholder arch/arm64/boot/identity.h; then echo "loader identity is still placeholder"; exit 1; fi
+          echo "loader identity from IPSW: $(head -3 arch/arm64/boot/identity.h | tr '\n' ' ')"
+          ls -la build/images/klee/
+
+      - name: Build Darwin userland images (inj26, root26, system27)
+        working-directory: kernel-src
+        env:
+          XNU_CLANG_DIR: /usr/lib/llvm-20/bin
+          DARWIN_SDK: ${{ github.workspace }}/sdks/iPhoneOS16.5.sdk
+          THEOS: /home/runner/theos
+          IOS: ${{ github.workspace }}/ios27
+          BOARD: klee
+          LZFSE_LIB: /tmp/liblzfse.so
+        run: |
+          set -e -o pipefail
+          export PATH="/usr/lib/llvm-20/bin:$PATH"
+          cc -O2 -o arch/arm64/tools/pacstrip arch/arm64/tools/pacstrip.c -lcrypto
+          shopt -s nullglob
+          dsc=("$IOS"/dyld/dyld_shared_cache_arm64e "$IOS"/dyld/dyld_shared_cache_arm64e.[0-9]*)
+          echo "dyld cache files: ${#dsc[@]}"
+          arch/arm64/tools/pacstrip cache "$IOS/dyld-strip" "${dsc[@]}" 2>&1 | tee "$GITHUB_WORKSPACE/logs/dyldstrip.log" | tail -5
+          python3 darwin/tools/fips26.py "$IOS/dyld-strip" \
+            AE2C707EB9149A03BA76C9B332CA5C2FBF758191271C221E28EACA40D8065C18 \
+            F0BBB5196E13FC74FEF80014965B915B0882AD557535BCAA07E34BA4959771D1 2>&1 | tee "$GITHUB_WORKSPACE/logs/fips.log"
+          bash darwin/userland/inj26.sh 2>&1 | tee "$GITHUB_WORKSPACE/logs/inj26.log" | tail -20
+          bash darwin/userland/root26-darwin.sh 2>&1 | tee "$GITHUB_WORKSPACE/logs/root26.log" | tail -20
+          ls -la "$IOS"/root26-darwin.apfs "$IOS"/flashboot.apfs
+          LAUNCHDAEMONS="$IOS/jobs26" WORK="$IOS/image-tree-prune" RAM_APPS=0 WALLPAPER=yellow \
+            python3 darwin/tools/mkimage26.py --prune "$IOS/system27.apfs" 2>&1 | tee "$GITHUB_WORKSPACE/logs/mkimage26.log" | tail -10
+          ls -la "$IOS/system27.apfs"
+          python3 - <<'PY'
+          import os, sys
+          n = os.path.getsize(os.environ['IOS'] + '/system27.apfs')
+          lim = 3520 * 1024 * 1024
+          print(f'system27.apfs {n} bytes ({n/1048576:.1f} MiB), slice limit {lim/1048576:.0f} MiB')
+          sys.exit(0 if n <= lim else 1)
+          PY
+
+      - name: Build U-Boot for klee
+        working-directory: u-boot
+        run: |
+          set -e -o pipefail
+          cp -r "$GITHUB_WORKSPACE/klee/uefi-profiles/poco/klee/u-boot/files/." .
+          git apply "$GITHUB_WORKSPACE/u-boot-klee-fix.patch"
+          (
+            make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- poco_klee_defconfig
+            make -j"$(nproc)" ARCH=arm CROSS_COMPILE=aarch64-linux-gnu-
+          ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/uboot.log" | tail -30
+          ls -la u-boot.bin u-boot.dtb
+
+      - name: Pack userland payload and slot-B images
+        run: |
+          set -e -o pipefail
+          mkdir -p out
+          # resident = flashboot.apfs -> md0 (the root, stage0 as /sbin/launchd)
+          # ramdisk  = root26-darwin.apfs -> md1 (the small /darwin image that stage0 mounts)
+          # (if both do not fit init_boot's 8 MiB, repack with resident only and put root26 on the flash darwin_root slice)
+          pack_payload() {  # $1 = with-ramdisk | no-ramdisk
+            python3 - "$1" <<'PY'
+          import os, struct, sys
+          from pathlib import Path
+          with_ramdisk = sys.argv[1] == 'with-ramdisk'
+          ws = Path(os.environ.get('GITHUB_WORKSPACE', '.'))
+          ios = ws / 'ios27'
+          payload_path = Path('kernel-src/build/images/klee/klee.payload')
+          data = payload_path.read_bytes()
+          magic, size = struct.unpack_from('<II', data)
+          assert magic == 0x50554E58 and size + 8 == len(data)
+          entries, at = [], 8
+          while at + 24 <= len(data):
+              name, length, _ = struct.unpack_from('<16sII', data, at)
+              if not name[0]:
+                  break
+              entries.append((name, data[at + 24:at + 24 + length]))
+              at += 24 + ((length + 15) & ~15)
+          keep = {b'loader.efi', b'kernel'}
+          entries = [(n, d) for n, d in entries if n.split(b'\0')[0] in keep]
+          cmdline = (b'-v gpu=0 debug=0x144 rd=md0 small_cores_after=0 ufs_ro_probe=0x112b0000 '
+                     b'buttons=1 touchscreen=1 cpus=8 usb_log=1 ufs_super_darwin=1 root_apfs=ufs_darwin\0')
+          entries.append((b'cmdline', cmdline))
+          entries.append((b'resident', (ios / 'flashboot.apfs').read_bytes()))
+          if with_ramdisk:
+              entries.append((b'ramdisk', (ios / 'root26-darwin.apfs').read_bytes()))
+          body = b''.join(struct.pack('<16sII', n, len(d), 0) + d + b'\0' * (-len(d) % 16)
+                          for n, d in entries) + b'\0' * 24
+          payload_path.write_bytes(struct.pack('<II', magic, len(body)) + body)
+          print('payload', len(body) + 8, 'bytes; entries', [n.split(b'\0')[0].decode() for n, _ in entries])
+          PY
+            python3 klee/tools/mkimages.py \
+              --u-boot u-boot/u-boot.bin \
+              --dtb u-boot/u-boot.dtb \
+              --loader kernel-src/arch/arm64/boot/loader.efi \
+              --payload kernel-src/build/images/klee/klee.payload \
+              --out-dir out \
+              --avb \
+              --avbtool avb/avbtool.py \
+              --avb-key avb/test/data/testkey_rsa4096.pem
+          }
+          if ! pack_payload with-ramdisk 2>&1 | tee "$GITHUB_WORKSPACE/logs/pack.log"; then
+            echo "with-ramdisk payload does not fit init_boot: repacking with resident only (root26-darwin.apfs goes on the flash darwin_root slice)" | tee -a "$GITHUB_WORKSPACE/logs/pack.log"
+            rm -f out/boot.img out/init_boot.img
+            pack_payload no-ramdisk 2>&1 | tee -a "$GITHUB_WORKSPACE/logs/pack.log"
+            echo 'ramdisk=0' > out/ramdisk-mode.txt
+          else
+            echo 'ramdisk=1' > out/ramdisk-mode.txt
+          fi
+          cp kernel-src/build/images/klee/klee.payload out/klee.payload
+          ls -la out
+          sha256sum out/boot.img out/init_boot.img out/klee.payload ios27/root26-darwin.apfs ios27/system27.apfs | tee out/sha256.txt
+          cat out/ramdisk-mode.txt
+
+      - name: Upload artifacts (1 day retention; contains IPSW-derived data)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: klee-darwin-images
+          retention-days: 1
+          path: |
+            out/boot.img
+            out/init_boot.img
+            out/klee.payload
+            out/ramdisk-mode.txt
+            out/sha256.txt
+            ios27/root26-darwin.apfs
+            ios27/system27.apfs
+            logs/*.log
