@@ -236,14 +236,17 @@ jobs:
             make -j"$(nproc)" ARCH=arm CROSS_COMPILE=aarch64-linux-gnu-
           ) 2>&1 | tee "$GITHUB_WORKSPACE/logs/uboot.log" | tail -40
           ls -la u-boot.bin u-boot.dtb
-          xxd -s 0x38 -l 4 u-boot.bin
+          python3 -c "d=open('u-boot.bin','rb').read(64); assert d[0x38:0x3C]==b'ARM\x64', d[0x38:0x3C]; print('u-boot.bin ARMd header ok')"
 
       - name: Pack slot-B images (test rootfs as payload ramdisk, AVB footer, AOSP test key)
         run: |
           set -e -o pipefail
           mkdir -p out
+          export ROOT_APFS=$(find rootfs -name root.apfs -size +0c | head -1)
+          echo "test root image: $ROOT_APFS ($(stat -c %s "$ROOT_APFS") bytes)"
+          test -s "$ROOT_APFS"
           python3 - <<'PY'
-          import struct
+          import os, struct
           from pathlib import Path
 
           path = Path('kernel-src/build/images/klee/klee.payload')
@@ -259,7 +262,7 @@ jobs:
               entries.append((name, data[at + 24:at + 24 + length]))
               at += 24 + ((length + 15) & ~15)
           entries = [(n, d) for n, d in entries if n.split(b'\0')[0] != b'ramdisk']
-          root = Path('rootfs/root.apfs').read_bytes()
+          root = Path(os.environ['ROOT_APFS']).read_bytes()
           entries.append((b'ramdisk', root))
           body = b''.join(struct.pack('<16sII', n, len(d), 0) + d + b'\0' * (-len(d) % 16)
                           for n, d in entries) + b'\0' * 24
