@@ -31,16 +31,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: true
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          swap-storage: true
-
+      # (no free-disk-space action: run #6 showed the runner already starts with 85 GB free on /, and the action cost 3m17s)
       - name: Install packages
         run: |
           set -e -o pipefail
@@ -243,9 +234,12 @@ jobs:
           bash darwin/userland/root26-darwin.sh 2>&1 | tee "$GITHUB_WORKSPACE/logs/root26.log" | tail -20
           ls -la "$IOS"/root26-darwin.apfs "$IOS"/flashboot.apfs
           # run #5 measured: --prune RAM_APPS=0 gives 4038.8 MiB, over the 3520 MiB super-tail slice by 518.8 MiB.
-          # Drop the parts a boot to SpringBoard does not load, from the sources mkimage26 selects from.
+          # run #6 dropped too much: without CoreEmoji.framework SpringBoard aborts ("CoreEmoji framework bundle could
+          # not be found", CEMUtilityFunctions.cpp:276) and launchd restarts it in a crash loop.
+          # Drop the parts a boot to SpringBoard does not load, keep the private frameworks SpringBoard may need; if the
+          # image is still over, mkimage26 is re-run dropping the most expendable kept framework each time, until it fits.
           python3 - <<'PY'
-          import os, shutil
+          import os, shutil, subprocess, sys
           from pathlib import Path
           ios = Path(os.environ['IOS'])
           roots = [ios / 'rootfs', ios / 'cryptex' / 'os', ios / 'cryptex' / 'app']
@@ -260,16 +254,10 @@ jobs:
               'Library/Audio/Tunings',
               'usr/share/i18n/csmapper',
               'usr/share/morphun',
-              'System/Library/PrivateFrameworks/WeatherUI.framework',
-              'System/Library/PrivateFrameworks/AvatarKit.framework',
-              'System/Library/PrivateFrameworks/PassKitUI.framework',
-              'System/Library/PrivateFrameworks/FRC.framework',
-              'System/Library/PrivateFrameworks/PhotoAnalysis.framework',
-              'System/Library/PrivateFrameworks/TextRecognition.framework',
-              'System/Library/PrivateFrameworks/CoreEmoji.framework',
-              'System/Library/PrivateFrameworks/AppleCVA.framework',
-              'System/Library/PrivateFrameworks/CoreMLOdie.framework',
           ]
+          # kept despite the tight slice (run #6 dropped them); shed in this order only if the image is over, CoreEmoji last
+          restore = ['WeatherUI', 'PassKitUI', 'AvatarKit', 'TextRecognition', 'PhotoAnalysis', 'FRC', 'AppleCVA',
+                     'CoreMLOdie', 'CoreEmoji']
           car_keep = ('CoreGlyphs.bundle', 'CoreTypes.bundle', 'MobileCoreTypes.bundle', '/CoreServices/')
           freed = 0
           for r in roots:
@@ -297,28 +285,56 @@ jobs:
                           os.remove(full)
                       except OSError:
                           pass
-          print(f'extra trim: dropped {freed / 1048576:.1f} MiB of image-tree sources')
-          PY
-          LAUNCHDAEMONS="$IOS/jobs26" WORK="$IOS/image-tree-prune" RAM_APPS=0 WALLPAPER=yellow \
-            python3 darwin/tools/mkimage26.py --prune "$IOS/system27.apfs" 2>&1 | tee "$GITHUB_WORKSPACE/logs/mkimage26.log" | tail -10
-          ls -la "$IOS/system27.apfs"
-          python3 - <<'PY'
-          import os, subprocess, sys
-          ios = os.environ['IOS']
-          n = os.path.getsize(ios + '/system27.apfs')
+          print(f'extra trim: dropped {freed / 1048576:.1f} MiB of image-tree sources (frameworks kept)')
+
+          def fw_dir(r, name):
+              return r / 'System/Library/PrivateFrameworks' / (name + '.framework')
+
+          def tree_size(p):
+              return sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(p) for f in fs)
+
+          for name in restore:
+              tot = sum(tree_size(fw_dir(r, name)) for r in roots if fw_dir(r, name).is_dir())
+              print(f'  framework {name}: {tot / 1048576:.1f} MiB uncompressed')
+
           lim = 3520 * 1024 * 1024
-          print(f'system27.apfs {n} bytes ({n/1048576:.1f} MiB), slice limit {lim/1048576:.0f} MiB')
+          out = ios / 'system27.apfs'
+          work = ios / 'image-tree-prune'
+
+          def build():
+              env = dict(os.environ, LAUNCHDAEMONS=str(ios / 'jobs26'), WORK=str(work),
+                         RAM_APPS='0', WALLPAPER='yellow')
+              r = subprocess.run([sys.executable, 'darwin/tools/mkimage26.py', '--prune', str(out)], env=env)
+              if r.returncode != 0:
+                  sys.exit(r.returncode)
+              n = os.path.getsize(out)
+              print(f'system27.apfs {n} bytes ({n / 1048576:.1f} MiB), slice limit {lim / 1048576:.0f} MiB; kept: {restore}')
+              return n
+
+          def rebuild_from_work():
+              # mkimage26 left the complete pruned tree in WORK: with just the victim directory removed,
+              # mkapfs.py makes the same image again without re-placing / re-pacstripping every file
+              r = subprocess.run([sys.executable, 'tools/apfs/mkapfs.py', '-z', '-o', str(out), 'System=' + str(work)])
+              if r.returncode != 0:
+                  sys.exit(r.returncode)
+              n = os.path.getsize(out)
+              print(f'system27.apfs {n} bytes ({n / 1048576:.1f} MiB); kept: {restore}')
+              return n
+
+          n = build()
+          while n > lim and len(restore) > 1:      # CoreEmoji (last) stays
+              victim = restore.pop(0)
+              for r in roots:
+                  p = fw_dir(r, victim)
+                  if p.is_dir():
+                      print(f'  over by {(n - lim) / 1048576:.1f} MiB: dropping {victim} ({tree_size(p) / 1048576:.1f} MiB)')
+                      shutil.rmtree(p)
+              w = work / 'System/Library/PrivateFrameworks' / (victim + '.framework')
+              if w.exists():
+                  shutil.rmtree(w)
+              n = rebuild_from_work()
           if n > lim:
-              print(f'OVER by {(n-lim)/1048576:.1f} MiB -- measuring what is in the image tree:')
-              work = ios + '/image-tree-prune'
-              for cmd in (f'du -x -m --max-depth=4 "{work}" | sort -rn | head -70',
-                          f"find \"{work}\" -type f -size +30M -printf '%s %p\\n' | sort -rn | head -60",
-                          f"find \"{work}\" -type f -name '*.car' -printf '%s\\n' | awk '{{s+=$1; n++}} END {{printf \"CAR: %d files %.1f MiB\\n\", n, s/1048576}}'",
-                          f"find \"{work}\" -type f \\( -name '*.ttc' -o -name '*.ttf' -o -name '*.otf' \\) -printf '%s %p\\n' | sort -rn | head -30",
-                          f"du -x -sm \"{work}/Applications\" \"{work}/System/Library/Fonts\" \"{work}/System/Library/PrivateFrameworks\" \"{work}/System/Library/Frameworks\" \"{work}/usr\" \"{work}/System/Cryptexes\" 2>/dev/null | sort -rn"):
-                  print('$', cmd)
-                  subprocess.run(['bash', '-c', cmd])
-              sys.exit(1)
+              raise SystemExit(f'system27.apfs still over the slice by {(n - lim) / 1048576:.1f} MiB')
           PY
 
       - name: Build U-Boot for klee
