@@ -767,33 +767,45 @@ jobs:
           done
           find pbanalysis -type f -exec ls -la {} + || true
 
-      - name: Symbolicate run 18 SpringBoard crash (run #19)
+      - name: Symbolicate run 18 SpringBoard crash (run #20)
         run: |
           set -o pipefail
           IP=$(command -v ipsw || find /tmp/ipswbin -maxdepth 3 -type f -name ipsw 2>/dev/null | head -1)
           echo "ipsw=$IP"
           CACHE="$GITHUB_WORKSPACE/ios27/dyld/dyld_shared_cache_arm64e"
           ls -la "$GITHUB_WORKSPACE/ios27/dyld/" | head -8 || true
+          ADDRS="0x1b1586b7c 0x1b1510350 0x22f979888 0x22ff75fd0 0x22ff75dd0 0x22ff76538 0x22ff75574 0x22fc17e14 0x22fc179f8 0x22ff74c68 0x18cf7f794 0x18cff4f24 0x18cff4dc0 0x188dd50cc 0x188e27e50 0x18cf7f9ec 0x18cf4cd7c 0x1c49291a0 0x1c49333d0 0x22f5c1660"
+          SLID=""
+          for a in $ADDRS; do SLID="$SLID $(printf '0x%x' $((a - 0x87d4000)))"; done
           {
-            echo "== ipsw version"
-            "$IP" version 2>&1 | head -3 || true
-            echo "== ipsw dyld --help"
-            "$IP" dyld --help 2>&1 | head -50 || true
-            echo "== ipsw dyld symaddr --help"
-            "$IP" dyld symaddr --help 2>&1 | head -40 || true
-            for a in \
-              0x1b1586b7c 0x1b1510350 0x22f979888 0x22ff75fd0 0x22ff75dd0 0x22ff76538 0x22ff75574 \
-              0x22fc17e14 0x22fc179f8 0x22ff74c68 0x18cf7f794 0x18cff4f24 0x18cff4dc0 0x188dd50cc \
-              0x188e27e50 0x18cf7f9ec 0x18cf4cd7c 0x1c49291a0 0x1c49333d0 0x22f5c1660 \
-              0x188d16440 0x2453c81fc 0x18a67e328
-            do
-              echo "--- $a"
-              "$IP" dyld symaddr "$CACHE" "$a" 2>&1 | head -8 || true
-            done
-            echo "== image list (head)"
-            "$IP" dyld images "$CACHE" 2>&1 | head -30 || true
-          } 2>&1 | tee "$GITHUB_WORKSPACE/logs/symbols19.log"
-          wc -l "$GITHUB_WORKSPACE/logs/symbols19.log"
+            echo "== ipsw dyld a2s --help"
+            "$IP" dyld a2s --help 2>&1 | head -25 || true
+            echo "== a2s raw pc 0x1b1586b7c"
+            "$IP" dyld a2s "$CACHE" 0x1b1586b7c 2>&1 | head -8 || true
+            echo "== a2s slid pc"
+            "$IP" dyld a2s "$CACHE" $(printf '0x%x' $((0x1b1586b7c - 0x87d4000))) 2>&1 | head -8 || true
+            echo "== a2s raw frame0 0x1b1510350"
+            "$IP" dyld a2s "$CACHE" 0x1b1510350 2>&1 | head -8 || true
+            echo "== a2s slid frame0"
+            "$IP" dyld a2s "$CACHE" $(printf '0x%x' $((0x1b1510350 - 0x87d4000))) 2>&1 | head -8 || true
+            echo "== a2f batch RAW"
+            printf '%s\n' $ADDRS | "$IP" dyld a2f "$CACHE" --in /dev/stdin 2>&1 | head -80 || true
+            echo "== a2f batch SLID (addr - 0x87d4000)"
+            printf '%s\n' $SLID | "$IP" dyld a2f "$CACHE" --in /dev/stdin 2>&1 | head -80 || true
+            echo "== a2f single RAW 0x1b1586b7c"
+            "$IP" dyld a2f "$CACHE" 0x1b1586b7c 2>&1 | head -8 || true
+            echo "== a2f single SLID pc"
+            "$IP" dyld a2f "$CACHE" $(printf '0x%x' $((0x1b1586b7c - 0x87d4000))) 2>&1 | head -8 || true
+            echo "== disass RAW pc"
+            "$IP" dyld disass "$CACHE" --vaddr 0x1b1586b7c --count 12 --quiet 2>&1 | head -30 || true
+            echo "== disass SLID pc"
+            "$IP" dyld disass "$CACHE" --vaddr $(printf '0x%x' $((0x1b1586b7c - 0x87d4000))) --count 12 --quiet 2>&1 | head -30 || true
+            echo "== disass RAW frame0"
+            "$IP" dyld disass "$CACHE" --vaddr 0x1b1510350 --count 12 --quiet 2>&1 | head -30 || true
+            echo "== disass SLID frame0"
+            "$IP" dyld disass "$CACHE" --vaddr $(printf '0x%x' $((0x1b1510350 - 0x87d4000))) --count 12 --quiet 2>&1 | head -30 || true
+          } 2>&1 | tee "$GITHUB_WORKSPACE/logs/symbols20.log"
+          wc -l "$GITHUB_WORKSPACE/logs/symbols20.log"
 
       - name: Build kernel, loader (with IPSW identity) and payload
         working-directory: kernel-src
@@ -1139,4 +1151,4 @@ jobs:
             logs/inj26.log
             logs/build.log
             pbanalysis/*
-            logs/symbols19.log
+            logs/symbols20.log
