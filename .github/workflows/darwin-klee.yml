@@ -148,6 +148,221 @@ jobs:
           grep -n "BoardGPUSurfaceDrawn\|KleeSurfaceDrawn" kernel-src/drivers/iokit/BoardGPU.cpp | head -3
           grep -n "DarwinGPUStart\|darwin_gpu_trim_all" kernel-src/drivers/iokit/KleeGPU.cpp | head -3
 
+      - name: Instrument PosterBoard wallpaper hooks (run #12 debug)
+        run: |
+          set -e
+          python3 - <<'PY'
+          #!/usr/bin/env python3
+          """Instrument components/wallpaper/inject_poster.c (PosterBoard wallpaper hook) for run 12 debugging.
+
+          Adds: descriptions of every argument/return value of the initial-poster hooks, a stat + listing of the
+          incoming template path, and @try/@catch around the original incoming-poster call so a thrown NSException is
+          logged instead of ending PosterBoard. Also compiles inject_poster.c as Objective-C (inj26.sh).
+          """
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('kernel-src')
+          poster = root / 'components/wallpaper/inject_poster.c'
+          inj = root / 'darwin/userland/inj26.sh'
+
+          s = poster.read_text()
+
+          HELPERS = r'''
+
+          /* run #12 debug instrumentation: say what the hooks see, and survive an exception (Objective-C build) */
+          static void
+          note(const char *label, id object)
+          {
+          	char line[256];
+
+          	if (object == nil) {
+          		snprintf(line, sizeof(line), "darwin: PosterBoard: %s: (nil)\n", label);
+          		say(line);
+          		return;
+          	}
+          	snprintf(line, sizeof(line), "darwin: PosterBoard: %s: ", label);
+          	say(line);
+          	{
+          		id text = ((id (*)(id, SEL))objc_msgSend)(object, sel_registerName("description"));
+          		if (text != nil) {
+          			CFShow((CFTypeRef)text);
+          		} else {
+          			say("(no description)\n");
+          		}
+          	}
+          }
+
+          static void
+          note_path(const char *label, id object)
+          {
+          	char line[512];
+          	const char *path = object != nil ? ((const char *(*)(id, SEL))objc_msgSend)(object, sel_registerName("UTF8String")) : NULL;
+          	struct stat st;
+          	int r = path != NULL ? stat(path, &st) : -1;
+
+          	snprintf(line, sizeof(line), "darwin: PosterBoard: %s: %s stat=%d mode=%o size=%lld\n", label,
+          	    path != NULL ? path : "(null)", r, r == 0 ? (unsigned)st.st_mode : 0, r == 0 ? (long long)st.st_size : -1);
+          	say(line);
+          	if (r == 0 && S_ISDIR(st.st_mode)) {
+          		DIR *d = opendir(path);
+          		struct dirent *e;
+          		int n = 0;
+
+          		while (d != NULL && n < 24 && (e = readdir(d)) != NULL) {
+          			snprintf(line, sizeof(line), "darwin: PosterBoard:   %s/%s\n", path, e->d_name);
+          			say(line);
+          			n++;
+          		}
+          		if (d != NULL) {
+          			closedir(d);
+          		}
+          	}
+          }
+          '''
+
+          anchor = 'write(2, text, strlen(text));\n}\n'
+          assert s.count(anchor) == 1
+          s = s.replace(anchor, anchor + HELPERS, 1)
+
+          inc = '#include <unistd.h>\n'
+          assert s.count(inc) == 1
+          s = s.replace(inc, '#include <unistd.h>\n#include <sys/stat.h>\n#include <dirent.h>\n', 1)
+
+
+          def replace_func(src, header, new):
+              i = src.index(header)
+              j = src.index('\n}\n', i) + 3
+              return src[:i] + new + src[j:]
+
+
+          s = replace_func(s, 'static id\ninitial_posters(id self, SEL selector, id provider, id role)', r'''static id
+          initial_posters(id self, SEL selector, id provider, id role)
+          {
+          	id result;
+
+          	setting_up = true;
+          	result = original_initial(self, selector, provider, role);
+          	setting_up = replacing = false;
+          	note("initial role", role);
+          	note("initial out", result);
+          	return result;
+          }
+          ''')
+
+          s = replace_func(s, 'static id\ncoordinator_for(id self, SEL selector, id extension, id *error)', r'''static id
+          coordinator_for(id self, SEL selector, id extension, id *error)
+          {
+          	id result;
+
+          	note("coordinator in", extension);
+          	if (setting_up && same(extension, MERCURY)) {
+          		id bridge = send((id)objc_getClass("PBFWallpaperKitBridge"), "defaultBridge");
+          		id wallpaper = bridge ? send(bridge, "defaultWallpaperIdentifier") : nil;
+
+          		note("bridge", bridge);
+          		note("default wallpaper", wallpaper);
+          		if (wallpaper != nil) {
+          			if (default_wallpaper == nil) {
+          				default_wallpaper = (id)CFRetain((CFTypeRef)wallpaper);
+          			}
+          			replacing = true;
+          			extension = (id)COLLECTIONS;
+          			say("darwin: PosterBoard: the collections poster with the default wallpaper, not Mercury (Metal)\n");
+          		} else {
+          			say("darwin: PosterBoard: no default wallpaper identifier; Mercury left as it was\n");
+          		}
+          	}
+          	note("coordinator asked", extension);
+          	result = original_coordinator(self, selector, extension, error);
+          	note("coordinator out", result);
+          	if (error != NULL) {
+          		note("coordinator error", *error);
+          	}
+          	return result;
+          }
+          ''')
+
+          s = replace_func(s, 'static id\nreplaced_descriptor(id descriptor)', r'''static id
+          replaced_descriptor(id descriptor)
+          {
+          	id result;
+
+          	if (!replacing || descriptor == nil || same(descriptor, (CFTypeRef)default_wallpaper)) {
+          		return descriptor;
+          	}
+          	if (mercury_descriptor == nil) {
+          		mercury_descriptor = (id)CFRetain((CFTypeRef)descriptor);
+          		note("mercury descriptor", mercury_descriptor);
+          	}
+          	result = same(descriptor, (CFTypeRef)mercury_descriptor) ? default_wallpaper : descriptor;
+          	note("descriptor in", descriptor);
+          	note("descriptor out", result);
+          	return result;
+          }
+          ''')
+
+          s = replace_func(s, 'static id\nincoming_poster(id self, SEL selector, id role, id template_path, id user_info)', r'''static id
+          incoming_poster(id self, SEL selector, id role, id template_path, id user_info)
+          {
+          	CFStringRef *key = (CFStringRef *)dlsym(RTLD_DEFAULT, "PBFWallpaperKitBridgeWallpaperRepresentingIdentifierUserInfoKey");
+          	id result = nil;
+
+          	note("incoming role", role);
+          	note_path("incoming template", template_path);
+          	note("incoming info", user_info);
+          	note("incoming mercury", mercury_descriptor);
+          	note("incoming default", default_wallpaper);
+          	if (key == NULL || *key == NULL) {
+          		say("darwin: PosterBoard: incoming: no PBFWallpaperKitBridgeWallpaperRepresentingIdentifierUserInfoKey symbol\n");
+          	} else if (user_info != nil && CFGetTypeID((CFTypeRef)user_info) == CFDictionaryGetTypeID()) {
+          		note("incoming info value", (id)CFDictionaryGetValue((CFDictionaryRef)user_info, *key));
+          	}
+          	if (mercury_descriptor != nil && key != NULL && *key != NULL && user_info != nil &&
+          	    CFGetTypeID((CFTypeRef)user_info) == CFDictionaryGetTypeID() &&
+          	    same((id)CFDictionaryGetValue((CFDictionaryRef)user_info, *key), (CFTypeRef)mercury_descriptor)) {
+          		CFMutableDictionaryRef info = CFDictionaryCreateMutableCopy(NULL, 0, (CFDictionaryRef)user_info);
+
+          		CFDictionarySetValue(info, *key, (CFTypeRef)default_wallpaper);
+          		note("incoming info replaced", (id)info);
+          		@try {
+          			result = original_incoming(self, selector, role, template_path, (id)info);
+          		} @catch (id exception) {
+          			say("darwin: PosterBoard: incoming: replaced call threw\n");
+          			note("incoming exception", exception);
+          			result = nil;
+          		}
+          		CFRelease(info);
+          		note("incoming result", result);
+          		return result;
+          	}
+          	say("darwin: PosterBoard: incoming: not replaced\n");
+          	@try {
+          		result = original_incoming(self, selector, role, template_path, user_info);
+          	} @catch (id exception) {
+          		say("darwin: PosterBoard: incoming: plain call threw\n");
+          		note("incoming exception", exception);
+          		result = nil;
+          	}
+          	note("incoming result", result);
+          	return result;
+          }
+          ''')
+
+          poster.write_text(s)
+          print('inject_poster.c instrumented: %d bytes' % len(s))
+
+          j = inj.read_text()
+          old = '-lobjc -o "$O/libdarwin-poster.dylib" "$RN/../components/wallpaper/inject_poster.c"'
+          new = '-lobjc -o "$O/libdarwin-poster.dylib" -x objective-c -fobjc-exceptions "$RN/../components/wallpaper/inject_poster.c"'
+          assert j.count(old) == 1
+          j = j.replace(old, new, 1)
+          inj.write_text(j)
+          print('inj26.sh: libdarwin-poster built as Objective-C with exceptions')
+          PY
+          grep -n "incoming_poster\|note_path\|@try" kernel-src/components/wallpaper/inject_poster.c | head -12
+          grep -n "libdarwin-poster" kernel-src/darwin/userland/inj26.sh
+
       - name: Install theos toolchain (cctools ld64)
         run: |
           set -e
@@ -519,3 +734,16 @@ jobs:
             ios27/root26-darwin.apfs
             ios27/system27.apfs
             logs/*.log
+
+      - name: Upload small debug ramdisk
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: klee-root26-debug
+          retention-days: 3
+          path: |
+            ios27/root26-darwin.apfs
+            out/sha256.txt
+            out/init_boot.img
+            logs/inj26.log
+            logs/build.log
