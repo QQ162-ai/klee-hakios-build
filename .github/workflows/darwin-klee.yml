@@ -243,14 +243,36 @@ jobs:
           # by dropping ExtensionKit, AppFonts and the WeatherUI/PassKitUI/AvatarKit resource bundles (ram-budget.md:
           # 76.7 + 27.2 + 38.8 + 22.6 + 25.9 MiB stored) instead. If still over, mkapfs is re-run dropping the most
           # expendable kept framework each time, CoreEmoji last, until it fits.
+          # run #9 also dropped /Applications and private/var/staged_system_apps whole (3381 MiB of sources): the lock
+          # screen worked, but the unlocked home screen was black with no icons. PosterBoard, the wallpaper's process
+          # (libdarwin-poster is injected into it), could not start ("Missing executable ... /Applications/
+          # PosterBoard.app/PosterBoard") and no system application was left to draw icons for. Run #10 keeps the
+          # applications below, most wanted first; the fit loop sheds them from the end of that list (PosterBoard
+          # stays, and its .car files are kept with it) once the kept frameworks but CoreEmoji are gone.
           python3 - <<'PY'
           import os, shutil, subprocess, sys
           from pathlib import Path
           ios = Path(os.environ['IOS'])
           roots = [ios / 'rootfs', ios / 'cryptex' / 'os', ios / 'cryptex' / 'app']
+
+          def tree_size(p):
+              total = 0
+              for dp, _, fs in os.walk(p):
+                  for f in fs:
+                      try:
+                          total += os.path.getsize(os.path.join(dp, f))
+                      except OSError:
+                          pass
+              return total
+
+          # system applications kept from the IPSW; shed from the end only if the image is over, PosterBoard last
+          KEEP_APPS = ['PosterBoard.app', 'Preferences.app', 'MobileSafari.app', 'MobileSMS.app', 'Camera.app',
+                       'MobileSlideShow.app', 'MobileTimer.app', 'MobileNotes.app', 'MobileCal.app',
+                       'MobileAddressBook.app', 'MobilePhone.app', 'Reminders.app', 'Compass.app', 'Measure.app',
+                       'VoiceMemos.app', 'Documents.app', 'FaceTime.app', 'Shortcuts.app', 'Passbook.app',
+                       'MobileMail.app']
+          APP_DIRS = ('Applications', 'private/var/staged_system_apps')
           drop_dirs = [
-              'Applications',
-              'private/var/staged_system_apps',
               'System/Library/PreferenceBundles',
               'System/Library/Health',
               'System/Library/Fonts/CoreAddition',
@@ -270,25 +292,43 @@ jobs:
           car_keep = ('CoreGlyphs.bundle', 'CoreTypes.bundle', 'MobileCoreTypes.bundle', '/CoreServices/',
                       'UIKitCore.framework/', 'SFSymbols.framework/')
           freed = 0
+          present = set()
           for r in roots:
               if not r.is_dir():
                   continue
               for rel in drop_dirs:
                   p = r / rel
                   if p.is_dir():
-                      for dp, dn, fns in os.walk(p):
-                          for fn in fns:
-                              try:
-                                  freed += os.path.getsize(os.path.join(dp, fn))
-                              except OSError:
-                                  pass
+                      freed += tree_size(p)
                       shutil.rmtree(p)
+              for d in APP_DIRS:
+                  base = r / d
+                  if not base.is_dir():
+                      continue
+                  for name in sorted(os.listdir(base)):
+                      p = base / name
+                      if name in KEEP_APPS:
+                          present.add(name)
+                          print(f'  keep application {d}/{name}: {tree_size(p) / 1048576:.1f} MiB uncompressed')
+                          continue
+                      try:
+                          if p.is_dir() and not p.is_symlink():
+                              freed += tree_size(p)
+                              shutil.rmtree(p)
+                          else:
+                              freed += p.stat().st_size
+                              p.unlink()
+                      except OSError as e:
+                          print(f'  could not drop {p}: {e}')
               for dp, dn, fns in os.walk(r):
                   for fn in fns:
                       if not fn.endswith('.car'):
                           continue
                       full = os.path.join(dp, fn)
-                      if any(k in full for k in car_keep):
+                      posix = Path(full).as_posix()
+                      if any(k in posix for k in car_keep):
+                          continue
+                      if any(f'/{d}/{a}/' in posix for d in APP_DIRS for a in KEEP_APPS):
                           continue
                       try:
                           freed += os.path.getsize(full)
@@ -296,12 +336,10 @@ jobs:
                       except OSError:
                           pass
           print(f'extra trim: dropped {freed / 1048576:.1f} MiB of image-tree sources (frameworks kept)')
+          print(f'applications present: {sorted(present)}')
 
           def fw_dir(r, name):
               return r / 'System/Library/PrivateFrameworks' / (name + '.framework')
-
-          def tree_size(p):
-              return sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(p) for f in fs)
 
           for name in restore:
               tot = sum(tree_size(fw_dir(r, name)) for r in roots if fw_dir(r, name).is_dir())
@@ -319,6 +357,7 @@ jobs:
                   sys.exit(r.returncode)
               n = os.path.getsize(out)
               print(f'system27.apfs {n} bytes ({n / 1048576:.1f} MiB), slice limit {lim / 1048576:.0f} MiB; kept: {restore}')
+              print(f'kept applications: {[a for a in KEEP_APPS if a in present]}')
               return n
 
           def rebuild_from_work():
@@ -328,23 +367,63 @@ jobs:
               if r.returncode != 0:
                   sys.exit(r.returncode)
               n = os.path.getsize(out)
-              print(f'system27.apfs {n} bytes ({n / 1048576:.1f} MiB); kept: {restore}')
+              print(f'system27.apfs {n} bytes ({n / 1048576:.1f} MiB), over by {max(0, n - lim) / 1048576:.1f} MiB')
               return n
 
-          n = build()
-          while n > lim and len(restore) > 1:      # CoreEmoji (last) stays
-              victim = restore.pop(0)
+          def lose_framework(name):
+              total = 0
               for r in roots:
-                  p = fw_dir(r, victim)
+                  p = fw_dir(r, name)
                   if p.is_dir():
-                      print(f'  over by {(n - lim) / 1048576:.1f} MiB: dropping {victim} ({tree_size(p) / 1048576:.1f} MiB)')
+                      total += tree_size(p)
                       shutil.rmtree(p)
-              w = work / 'System/Library/PrivateFrameworks' / (victim + '.framework')
+              w = work / 'System/Library/PrivateFrameworks' / (name + '.framework')
               if w.exists():
+                  total += tree_size(w)
                   shutil.rmtree(w)
+              return total
+
+          def lose_app(name):
+              total = 0
+              for r in roots:
+                  for d in APP_DIRS:
+                      p = r / d / name
+                      if p.is_dir():
+                          total += tree_size(p)
+                          shutil.rmtree(p)
+              for w in (work / 'Applications' / name, work / 'private/var/staged_system_apps' / name,
+                        work / 'System/Cryptexes/App/Applications' / name):
+                  if w.exists():
+                      total += tree_size(w)
+                      shutil.rmtree(w)
+              return total
+
+          ratio = 0.25     # image MiB per source MiB dropped (run #9: 754 MiB for 3381 MiB of sources)
+          n = build()
+          while n > lim:
+              over = (n - lim) / 1048576
+              est, lost = 0.0, []
+              while est < over:
+                  if len(restore) > 1:             # CoreEmoji (last) stays: SpringBoard aborts without it
+                      victim = restore.pop(0)
+                      est += lose_framework(victim) / 1048576 * ratio
+                      lost.append('framework ' + victim)
+                      continue
+                  victims = [a for a in reversed(KEEP_APPS) if a in present and a != 'PosterBoard.app']
+                  if not victims:
+                      break
+                  victim = victims[0]
+                  present.discard(victim)
+                  est += lose_app(victim) / 1048576 * ratio
+                  lost.append(victim)
+              if not lost:
+                  raise SystemExit(f'system27.apfs over the slice by {over:.1f} MiB and nothing left to drop')
+              print(f'over by {over:.1f} MiB: dropping {lost} (estimated {est:.1f} MiB freed)')
               n = rebuild_from_work()
           if n > lim:
               raise SystemExit(f'system27.apfs still over the slice by {(n - lim) / 1048576:.1f} MiB')
+          print(f'system27.apfs fits: {n / 1048576:.1f} MiB; frameworks kept: {restore}; '
+                f'applications kept: {[a for a in KEEP_APPS if a in present]}')
           PY
 
       - name: Build U-Boot for klee
