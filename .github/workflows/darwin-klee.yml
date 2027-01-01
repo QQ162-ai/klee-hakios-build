@@ -293,6 +293,19 @@ jobs:
           typedef id (*placeholder_init_fn)(id, SEL, const id *, unsigned long);
           static placeholder_init_fn original_placeholder_init;
 
+          static void
+          image_of(void *address, char *out, size_t outsize)
+          {
+          	Dl_info info;
+
+          	if (address != NULL && dladdr(address, &info) && info.dli_fname != NULL) {
+          		snprintf(out, outsize, "%s + %#lx", info.dli_fname,
+          		    (unsigned long)((char *)address - (char *)info.dli_fbase));
+          	} else {
+          		snprintf(out, outsize, "%p", address);
+          	}
+          }
+
           static id
           array_init_probe(id self, SEL selector, const id *objects, unsigned long count)
           {
@@ -300,20 +313,22 @@ jobs:
           		unsigned long i;
           		int nil_at = -1;
 
-          		for (i = 0; i < count && i < 16; i++) {
+          		for (i = 0; i < count && i < 32; i++) {
           			if (objects[i] == nil) {
           				nil_at = (int)i;
           				break;
           			}
           		}
           		if (nil_at >= 0) {
-          			char line[320];
-          			unsigned long ra = (unsigned long)__builtin_return_address(0) & 0x0000ffffffffffffUL;
+          			char line[512];
+          			char where[256];
+          			void *ra = (void *)((unsigned long)__builtin_return_address(0) & 0x0000ffffffffffffUL);
 
-          			snprintf(line, sizeof(line), "darwin: PosterBoard: ARRAY init with nil: count=%lu nil_at=%d caller=%#lx\n",
-          			    count, nil_at, ra);
+          			image_of(ra, where, sizeof(where));
+          			snprintf(line, sizeof(line), "darwin: PosterBoard: ARRAY init with nil: count=%lu nil_at=%d caller=%s\n",
+          			    count, nil_at, where);
           			say(line);
-          			for (i = 0; i < count && i < 16; i++) {
+          			for (i = 0; i < count && i < 32; i++) {
           				if (objects[i] == nil) {
           					say("darwin: PosterBoard:   element [nil]\n");
           				} else {
@@ -334,12 +349,22 @@ jobs:
           	SEL selector = sel_registerName("initWithObjects:count:");
           	Method method = placeholder != NULL ? class_getInstanceMethod(placeholder, selector) : NULL;
           	const char *types = method != NULL ? method_getTypeEncoding(method) : NULL;
+          	char line[256];
+          	IMP old;
 
-          	if (types == NULL || strncmp(types, "@@:", 3) != 0) {
+          	if (method == NULL) {
+          		snprintf(line, sizeof(line), "darwin: PosterBoard: array-init probe NOT installed: class=%p method=%p types=%s\n",
+          		    (void *)placeholder, (void *)method, types != NULL ? types : "(null)");
+          		say(line);
           		return;
           	}
-          	original_placeholder_init = (placeholder_init_fn)method_setImplementation(method, (IMP)array_init_probe);
-          	say("darwin: PosterBoard: array-init probe installed\n");
+          	old = method_setImplementation(method, (IMP)array_init_probe);
+          	if (old != NULL) {
+          		original_placeholder_init = (placeholder_init_fn)old;
+          	}
+          	snprintf(line, sizeof(line), "darwin: PosterBoard: array-init probe installed: class=%s old=%p types=%s\n",
+          	    class_getName(placeholder), (void *)old, types != NULL ? types : "(null)");
+          	say(line);
           }
           '''
 
@@ -575,14 +600,31 @@ jobs:
           ls -la "$GITHUB_WORKSPACE/ios27"
           du -sh "$GITHUB_WORKSPACE/ios27"/*
 
-      - name: Extract PosterBoard dylib for analysis (run #14)
+      - name: Extract PosterBoard dylib for analysis (run #15)
         run: |
           set -o pipefail
-          mkdir -p pbanalysis
-          ls -la "$GITHUB_WORKSPACE/ios27/dyld" | head -12
-          ipsw dyld extract "$GITHUB_WORKSPACE/ios27/dyld/dyld_shared_cache_arm64e" /System/Library/PrivateFrameworks/PosterBoard.framework/PosterBoard --objc -o pbanalysis 2>&1 | tail -25 || true
-          ipsw dyld extract "$GITHUB_WORKSPACE/ios27/dyld/dyld_shared_cache_arm64e" /System/Library/PrivateFrameworks/PosterKit.framework/PosterKit --objc -o pbanalysis 2>&1 | tail -10 || true
-          find pbanalysis -type f -exec ls -la {} +
+          mkdir -p pbanalysis /tmp/ipswbin
+          if ! command -v ipsw >/dev/null 2>&1; then
+            curl -fsSL -o /tmp/ipsw.tgz https://github.com/blacktop/ipsw/releases/download/v3.1.764/ipsw_3.1.764_linux_x86_64.tar.gz || true
+            tar -xzf /tmp/ipsw.tgz -C /tmp/ipswbin 2>/dev/null || true
+            chmod -R +x /tmp/ipswbin 2>/dev/null || true
+            found=$(find /tmp/ipswbin -maxdepth 3 -type f -name ipsw | head -1)
+            if [ -n "$found" ]; then ln -sf "$found" /tmp/ipswbin/ipsw; fi
+            export PATH="/tmp/ipswbin:$PATH"
+          fi
+          ls -la /tmp/ipswbin | head -8 || true
+          (command -v ipsw && ipsw version | head -3) || echo "ipsw tool unavailable"
+          CACHE="$GITHUB_WORKSPACE/ios27/dyld/dyld_shared_cache_arm64e"
+          ls -la "$GITHUB_WORKSPACE/ios27/dyld/" | head -8 || true
+          for image in \
+            /System/Library/PrivateFrameworks/PosterBoard.framework/PosterBoard \
+            /System/Library/PrivateFrameworks/PosterKit.framework/PosterKit \
+            /System/Library/PrivateFrameworks/PosterFoundation.framework/PosterFoundation \
+            /System/Library/PrivateFrameworks/PosterBoardUI.framework/PosterBoardUI
+          do
+            ipsw dyld extract "$CACHE" "$image" -o pbanalysis 2>&1 | tail -3 || true
+          done
+          find pbanalysis -type f -exec ls -la {} + || true
 
       - name: Build kernel, loader (with IPSW identity) and payload
         working-directory: kernel-src
