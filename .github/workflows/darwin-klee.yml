@@ -366,6 +366,67 @@ jobs:
           	    class_getName(placeholder), (void *)old, types != NULL ? types : "(null)");
           	say(line);
           }
+
+          /* run #17: PosterKit's standardPaletteColors loads 12 UIColor assets (lightBlue ... green) from
+           * PosterKit.framework/Assets.car; the image trim removed that catalog, colorNamed:inBundle: returns nil
+           * and -[__NSPlaceholderArray initWithObjects:count:] aborts PosterBoard.  Stand in with plain RGB colors. */
+          typedef id (*color_named_fn)(id, SEL, id, id, id);
+          static color_named_fn original_color_named;
+
+          static id
+          color_named_fallback(id self, SEL selector, id name, id bundle, id traits)
+          {
+          	id color = original_color_named != NULL ? original_color_named(self, selector, name, bundle, traits) : nil;
+          	const char *text = text_of(name);
+
+          	if (color != nil || text == NULL) {
+          		return color;
+          	}
+          	{
+          		static const struct { const char *name; unsigned long rgb; } fallbacks[] = {
+          			{ "lightBlue", 0x4fa3e3 }, { "darkBlue", 0x2b4a8b }, { "plum", 0x7d4e8d },
+          			{ "magenta", 0xc2477f }, { "pink", 0xe37a9c }, { "coral", 0xf0705a },
+          			{ "orange", 0xf08c3a }, { "peach", 0xf5b183 }, { "yellow", 0xf2cf4a },
+          			{ "greenYellow", 0xc8d94a }, { "lightGreen", 0x8fc95a }, { "green", 0x4ea65f },
+          			{ NULL, 0 },
+          		};
+          		unsigned long rgb = 0x808080;
+          		char line[256];
+          		int i;
+
+          		for (i = 0; fallbacks[i].name != NULL; i++) {
+          			if (strcmp(text, fallbacks[i].name) == 0) {
+          				rgb = fallbacks[i].rgb;
+          				break;
+          			}
+          		}
+          		color = ((id (*)(id, SEL, double, double, double, double))objc_msgSend)(self,
+          		    sel_registerName("colorWithRed:green:blue:alpha:"),
+          		    ((rgb >> 16) & 0xff) / 255.0, ((rgb >> 8) & 0xff) / 255.0, (rgb & 0xff) / 255.0, 1.0);
+          		snprintf(line, sizeof(line), "darwin: PosterBoard: colorNamed %s missing; using fallback %06lx\n", text, rgb);
+          		say(line);
+          	}
+          	return color;
+          }
+
+          __attribute__((constructor)) static void
+          color_fallback_init(void)
+          {
+          	Class uiColor = objc_getClass("UIColor");
+          	SEL selector = sel_registerName("colorNamed:inBundle:compatibleWithTraitCollection:");
+          	Method method = uiColor != NULL ? class_getClassMethod(uiColor, selector) : NULL;
+          	IMP old;
+
+          	if (method == NULL) {
+          		say("darwin: PosterBoard: colorNamed fallback NOT installed\n");
+          		return;
+          	}
+          	old = method_setImplementation(method, (IMP)color_named_fallback);
+          	if (old != NULL) {
+          		original_color_named = (color_named_fn)old;
+          	}
+          	say("darwin: PosterBoard: colorNamed fallback installed\n");
+          }
           '''
 
           anchor = 'write(2, text, strlen(text));\n}\n'
@@ -600,7 +661,7 @@ jobs:
           ls -la "$GITHUB_WORKSPACE/ios27"
           du -sh "$GITHUB_WORKSPACE/ios27"/*
 
-      - name: Extract PosterBoard dylib for analysis (run #16)
+      - name: Extract PosterBoard dylib for analysis (run #17)
         run: |
           set -o pipefail
           mkdir -p pbanalysis /tmp/ipswbin
@@ -731,7 +792,7 @@ jobs:
           # kept despite the tight slice (run #6 dropped them); shed in this order only if the image is over, CoreEmoji last
           restore = ['TextRecognition', 'PhotoAnalysis', 'FRC', 'AppleCVA', 'CoreMLOdie', 'CoreEmoji']
           car_keep = ('CoreGlyphs.bundle', 'CoreTypes.bundle', 'MobileCoreTypes.bundle', '/CoreServices/',
-                      'UIKitCore.framework/', 'SFSymbols.framework/')
+                      'UIKitCore.framework/', 'SFSymbols.framework/', 'PosterKit.framework/', 'WallpaperKit.framework/')
           freed = 0
           present = set()
           for r in roots:
