@@ -236,8 +236,13 @@ jobs:
           # run #5 measured: --prune RAM_APPS=0 gives 4038.8 MiB, over the 3520 MiB super-tail slice by 518.8 MiB.
           # run #6 dropped too much: without CoreEmoji.framework SpringBoard aborts ("CoreEmoji framework bundle could
           # not be found", CEMUtilityFunctions.cpp:276) and launchd restarts it in a crash loop.
-          # Drop the parts a boot to SpringBoard does not load, keep the private frameworks SpringBoard may need; if the
-          # image is still over, mkimage26 is re-run dropping the most expendable kept framework each time, until it fits.
+          # run #8 kept the nine private frameworks (system27 3439.2 MiB) but dropped every .car outside four bundles:
+          # SpringBoard then aborts with 'The UIKit artwork manager should never be nil. ... UIKit_Artwork.bundle inside
+          # UIKitCore.framework is missing', and SFSymbols' catalog is documented as UIKit-required (ram-budget.md:
+          # SFSymbols 82.4 MiB stored). So keep .car under UIKitCore.framework and SFSymbols.framework too, and make room
+          # by dropping ExtensionKit, AppFonts and the WeatherUI/PassKitUI/AvatarKit resource bundles (ram-budget.md:
+          # 76.7 + 27.2 + 38.8 + 22.6 + 25.9 MiB stored) instead. If still over, mkapfs is re-run dropping the most
+          # expendable kept framework each time, CoreEmoji last, until it fits.
           python3 - <<'PY'
           import os, shutil, subprocess, sys
           from pathlib import Path
@@ -254,11 +259,16 @@ jobs:
               'Library/Audio/Tunings',
               'usr/share/i18n/csmapper',
               'usr/share/morphun',
+              'System/Library/ExtensionKit',
+              'System/Library/Fonts/AppFonts',
+              'System/Library/PrivateFrameworks/WeatherUI.framework',
+              'System/Library/PrivateFrameworks/PassKitUI.framework',
+              'System/Library/PrivateFrameworks/AvatarKit.framework',
           ]
           # kept despite the tight slice (run #6 dropped them); shed in this order only if the image is over, CoreEmoji last
-          restore = ['WeatherUI', 'PassKitUI', 'AvatarKit', 'TextRecognition', 'PhotoAnalysis', 'FRC', 'AppleCVA',
-                     'CoreMLOdie', 'CoreEmoji']
-          car_keep = ('CoreGlyphs.bundle', 'CoreTypes.bundle', 'MobileCoreTypes.bundle', '/CoreServices/')
+          restore = ['TextRecognition', 'PhotoAnalysis', 'FRC', 'AppleCVA', 'CoreMLOdie', 'CoreEmoji']
+          car_keep = ('CoreGlyphs.bundle', 'CoreTypes.bundle', 'MobileCoreTypes.bundle', '/CoreServices/',
+                      'UIKitCore.framework/', 'SFSymbols.framework/')
           freed = 0
           for r in roots:
               if not r.is_dir():
