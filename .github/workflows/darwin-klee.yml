@@ -266,7 +266,12 @@ jobs:
               return total
 
           # system applications kept from the IPSW; shed from the end only if the image is over, PosterBoard last
-          KEEP_APPS = ['PosterBoard.app', 'Preferences.app', 'MobileSafari.app', 'MobileSMS.app', 'Camera.app',
+          # run #10 showed the applications back in, but the home screen was still black: PosterBoard started and
+          # chose the CollectionsPoster (inject_poster), yet the extension never appeared because ExtensionKit was
+          # dropped (it holds the wallpaper appexes). The shader HUD dialog (inject_shader_hud, meant for metal=1)
+          # also parked itself on SBHomeScreenWindow and needed arcturus_hud=0 to stay out of the way. Run #11
+          # keeps ExtensionKit whole, keeps InputUI.app (launchd retried it 882 times in 110 s), and turns the HUD off.
+          KEEP_APPS = ['PosterBoard.app', 'InputUI.app', 'Preferences.app', 'MobileSafari.app', 'MobileSMS.app', 'Camera.app',
                        'MobileSlideShow.app', 'MobileTimer.app', 'MobileNotes.app', 'MobileCal.app',
                        'MobileAddressBook.app', 'MobilePhone.app', 'Reminders.app', 'Compass.app', 'Measure.app',
                        'VoiceMemos.app', 'Documents.app', 'FaceTime.app', 'Shortcuts.app', 'Passbook.app',
@@ -281,7 +286,6 @@ jobs:
               'Library/Audio/Tunings',
               'usr/share/i18n/csmapper',
               'usr/share/morphun',
-              'System/Library/ExtensionKit',
               'System/Library/Fonts/AppFonts',
               'System/Library/PrivateFrameworks/WeatherUI.framework',
               'System/Library/PrivateFrameworks/PassKitUI.framework',
@@ -467,7 +471,7 @@ jobs:
           entries = [(n, d) for n, d in entries if n.split(b'\0')[0] in keep]
           cmdline = (b'-v gpu=0 debug=0x144 rd=md0 small_cores_after=0 ufs_ro_probe=0x112b0000 '
                      b'buttons=1 touchscreen=1 cpus=8 usb_log=1 ufs_super_darwin=1 root_apfs=ufs_darwin '
-                     b'launchd_unsecure_cache=1\0')
+                     b'launchd_unsecure_cache=1 arcturus_hud=0\0')
           entries.append((b'cmdline', cmdline))
           entries.append((b'resident', (ios / 'flashboot.apfs').read_bytes()))
           if with_ramdisk:
