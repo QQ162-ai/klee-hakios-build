@@ -181,28 +181,93 @@ jobs:
           		say(line);
           		return;
           	}
-          	snprintf(line, sizeof(line), "darwin: PosterBoard: %s: ", label);
+          	snprintf(line, sizeof(line), "darwin: PosterBoard: %s [%s]: ", label, object_getClassName(object));
           	say(line);
-          	{
-          		id text = ((id (*)(id, SEL))objc_msgSend)(object, sel_registerName("description"));
-          		if (text != nil) {
-          			CFShow((CFTypeRef)text);
+          	@try {
+          		SEL dsel = sel_registerName("description");
+          		if (class_respondsToSelector(object_getClass(object), dsel)) {
+          			id text = ((id (*)(id, SEL))objc_msgSend)(object, dsel);
+          			if (text != nil) {
+          				CFShow((CFTypeRef)text);
+          			} else {
+          				say("(no description)\n");
+          			}
           		} else {
           			say("(no description)\n");
           		}
+          	} @catch (id exception) {
+          		(void)exception;
+          		say("(description threw)\n");
           	}
+          }
+
+          static const char *
+          text_of(id object)
+          {
+          	SEL sel = sel_registerName("UTF8String");
+          	if (object == nil || !class_respondsToSelector(object_getClass(object), sel)) {
+          		return NULL;
+          	}
+          	return ((const char *(*)(id, SEL))objc_msgSend)(object, sel);
           }
 
           static void
           note_path(const char *label, id object)
           {
           	char line[512];
-          	const char *path = object != nil ? ((const char *(*)(id, SEL))objc_msgSend)(object, sel_registerName("UTF8String")) : NULL;
+          	const char *names[] = { "path", "relativePath", "URL", "fileURL", NULL };
+          	const char *path = text_of(object);
           	struct stat st;
-          	int r = path != NULL ? stat(path, &st) : -1;
+          	int r;
 
-          	snprintf(line, sizeof(line), "darwin: PosterBoard: %s: %s stat=%d mode=%o size=%lld\n", label,
-          	    path != NULL ? path : "(null)", r, r == 0 ? (unsigned)st.st_mode : 0, r == 0 ? (long long)st.st_size : -1);
+          	if (object == nil) {
+          		snprintf(line, sizeof(line), "darwin: PosterBoard: %s: (nil)\n", label);
+          		say(line);
+          		return;
+          	}
+          	if (path == NULL) {
+          		unsigned total = 0;
+          		Class c;
+
+          		snprintf(line, sizeof(line), "darwin: PosterBoard: %s is not a string: class %s\n", label, object_getClassName(object));
+          		say(line);
+          		for (int i = 0; names[i] != NULL && path == NULL; i++) {
+          			@try {
+          				SEL sel = sel_registerName(names[i]);
+          				if (class_respondsToSelector(object_getClass(object), sel)) {
+          					id v = ((id (*)(id, SEL))objc_msgSend)(object, sel);
+          					const char *t = text_of(v);
+          					snprintf(line, sizeof(line), "darwin: PosterBoard:   -%s -> %s\n", names[i], t != NULL ? t : "(not a string)");
+          					say(line);
+          					if (t != NULL) {
+          						path = t;
+          					}
+          				}
+          			} @catch (id probe_exception) {
+          				(void)probe_exception;
+          				snprintf(line, sizeof(line), "darwin: PosterBoard:   -%s threw\n", names[i]);
+          				say(line);
+          			}
+          		}
+          		for (c = object_getClass(object); c != NULL && total < 80; c = class_getSuperclass(c)) {
+          			unsigned n = 0, i;
+          			Method *ms = class_copyMethodList(c, &n);
+          			for (i = 0; i < n && total < 80; i++, total++) {
+          				snprintf(line, sizeof(line), "darwin: PosterBoard:   -[%s %s]\n", class_getName(c), sel_getName(method_getName(ms[i])));
+          				say(line);
+          			}
+          			free(ms);
+          		}
+          		note("template object", object);
+          	} else {
+          		snprintf(line, sizeof(line), "darwin: PosterBoard: %s: %s\n", label, path);
+          		say(line);
+          	}
+          	if (path == NULL) {
+          		return;
+          	}
+          	r = stat(path, &st);
+          	snprintf(line, sizeof(line), "darwin: PosterBoard: %s stat=%d mode=%o size=%lld\n", label, r, r == 0 ? (unsigned)st.st_mode : 0, r == 0 ? (long long)st.st_size : -1);
           	say(line);
           	if (r == 0 && S_ISDIR(st.st_mode)) {
           		DIR *d = opendir(path);
@@ -242,11 +307,53 @@ jobs:
           	id result;
 
           	setting_up = true;
-          	result = original_initial(self, selector, provider, role);
+          	@try {
+          		result = original_initial(self, selector, provider, role);
+          	} @catch (id exception) {
+          		say("darwin: PosterBoard: initial call threw\n");
+          		note("initial exception", exception);
+          		result = nil;
+          	}
           	setting_up = replacing = false;
           	note("initial role", role);
           	note("initial out", result);
           	return result;
+          }
+          ''')
+
+          s = replace_func(s, 'static id\nstatic_descriptor(id self, SEL selector, id descriptor)', r'''static id
+          static_descriptor(id self, SEL selector, id descriptor)
+          {
+          	id out;
+
+          	out = original_static_descriptor(self, selector, replaced_descriptor(descriptor));
+          	note("static descriptor ->", out);
+          	return out;
+          }
+          ''')
+
+          s = replace_func(s, 'static id\ndynamic_descriptor(id self, SEL selector, id descriptor)', r'''static id
+          dynamic_descriptor(id self, SEL selector, id descriptor)
+          {
+          	id out;
+
+          	out = original_dynamic_descriptor(self, selector, replaced_descriptor(descriptor));
+          	note("dynamic descriptor ->", out);
+          	return out;
+          }
+          ''')
+
+          s = replace_func(s, 'static id\ncreate_descriptor(id self, SEL selector, id descriptor, id role, id *error)', r'''static id
+          create_descriptor(id self, SEL selector, id descriptor, id role, id *error)
+          {
+          	id out;
+
+          	out = original_create_descriptor(self, selector, replaced_descriptor(descriptor), role, error);
+          	note("create descriptor ->", out);
+          	if (error != NULL) {
+          		note("create descriptor error", *error);
+          	}
+          	return out;
           }
           ''')
 
@@ -328,9 +435,17 @@ jobs:
           		@try {
           			result = original_incoming(self, selector, role, template_path, (id)info);
           		} @catch (id exception) {
-          			say("darwin: PosterBoard: incoming: replaced call threw\n");
+          			say("darwin: PosterBoard: incoming: replaced call threw; retrying with the original info\n");
           			note("incoming exception", exception);
           			result = nil;
+          			@try {
+          				result = original_incoming(self, selector, role, template_path, user_info);
+          				note("incoming result (plain fallback)", result);
+          			} @catch (id again) {
+          				say("darwin: PosterBoard: incoming: plain fallback threw too\n");
+          				note("incoming exception (plain fallback)", again);
+          				result = nil;
+          			}
           		}
           		CFRelease(info);
           		note("incoming result", result);
@@ -362,7 +477,6 @@ jobs:
           PY
           grep -n "incoming_poster\|note_path\|@try" kernel-src/components/wallpaper/inject_poster.c | head -12
           grep -n "libdarwin-poster" kernel-src/darwin/userland/inj26.sh
-
       - name: Install theos toolchain (cctools ld64)
         run: |
           set -e
