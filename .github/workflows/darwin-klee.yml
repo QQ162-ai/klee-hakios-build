@@ -284,6 +284,63 @@ jobs:
           		}
           	}
           }
+          /*
+           * run #14 probe: the exception PosterBoard throws in its own incomingPosterConfiguration... is
+           * "-[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[0]"
+           * (an @catch in this dylib does not catch it).  Seeing the count and every element of the array
+           * that is about to be built -- and who asked for it -- says which value is nil.
+           */
+          typedef id (*placeholder_init_fn)(id, SEL, const id *, unsigned long);
+          static placeholder_init_fn original_placeholder_init;
+
+          static id
+          array_init_probe(id self, SEL selector, const id *objects, unsigned long count)
+          {
+          	if (setting_up && objects != NULL) {
+          		unsigned long i;
+          		int nil_at = -1;
+
+          		for (i = 0; i < count && i < 16; i++) {
+          			if (objects[i] == nil) {
+          				nil_at = (int)i;
+          				break;
+          			}
+          		}
+          		if (nil_at >= 0) {
+          			char line[320];
+          			unsigned long ra = (unsigned long)__builtin_return_address(0) & 0x0000ffffffffffffUL;
+
+          			snprintf(line, sizeof(line), "darwin: PosterBoard: ARRAY init with nil: count=%lu nil_at=%d caller=%#lx\n",
+          			    count, nil_at, ra);
+          			say(line);
+          			for (i = 0; i < count && i < 16; i++) {
+          				if (objects[i] == nil) {
+          					say("darwin: PosterBoard:   element [nil]\n");
+          				} else {
+          					snprintf(line, sizeof(line), "darwin: PosterBoard:   element [%s] %p\n",
+          					    object_getClassName(objects[i]), (void *)objects[i]);
+          					say(line);
+          				}
+          			}
+          		}
+          	}
+          	return original_placeholder_init(self, selector, objects, count);
+          }
+
+          __attribute__((constructor)) static void
+          array_probe_init(void)
+          {
+          	Class placeholder = objc_getClass("__NSPlaceholderArray");
+          	SEL selector = sel_registerName("initWithObjects:count:");
+          	Method method = placeholder != NULL ? class_getInstanceMethod(placeholder, selector) : NULL;
+          	const char *types = method != NULL ? method_getTypeEncoding(method) : NULL;
+
+          	if (types == NULL || strncmp(types, "@@:", 3) != 0) {
+          		return;
+          	}
+          	original_placeholder_init = (placeholder_init_fn)method_setImplementation(method, (IMP)array_init_probe);
+          	say("darwin: PosterBoard: array-init probe installed\n");
+          }
           '''
 
           anchor = 'write(2, text, strlen(text));\n}\n'
@@ -517,6 +574,15 @@ jobs:
           rm -f "$GITHUB_WORKSPACE/ipsw.ipsw"
           ls -la "$GITHUB_WORKSPACE/ios27"
           du -sh "$GITHUB_WORKSPACE/ios27"/*
+
+      - name: Extract PosterBoard dylib for analysis (run #14)
+        run: |
+          set -o pipefail
+          mkdir -p pbanalysis
+          ls -la "$GITHUB_WORKSPACE/ios27/dyld" | head -12
+          ipsw dyld extract "$GITHUB_WORKSPACE/ios27/dyld/dyld_shared_cache_arm64e" /System/Library/PrivateFrameworks/PosterBoard.framework/PosterBoard --objc -o pbanalysis 2>&1 | tail -25 || true
+          ipsw dyld extract "$GITHUB_WORKSPACE/ios27/dyld/dyld_shared_cache_arm64e" /System/Library/PrivateFrameworks/PosterKit.framework/PosterKit --objc -o pbanalysis 2>&1 | tail -10 || true
+          find pbanalysis -type f -exec ls -la {} +
 
       - name: Build kernel, loader (with IPSW identity) and payload
         working-directory: kernel-src
@@ -861,3 +927,4 @@ jobs:
             out/init_boot.img
             logs/inj26.log
             logs/build.log
+            pbanalysis/*
