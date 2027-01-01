@@ -600,7 +600,7 @@ jobs:
           ls -la "$GITHUB_WORKSPACE/ios27"
           du -sh "$GITHUB_WORKSPACE/ios27"/*
 
-      - name: Extract PosterBoard dylib for analysis (run #15)
+      - name: Extract PosterBoard dylib for analysis (run #16)
         run: |
           set -o pipefail
           mkdir -p pbanalysis /tmp/ipswbin
@@ -609,7 +609,7 @@ jobs:
             tar -xzf /tmp/ipsw.tgz -C /tmp/ipswbin 2>/dev/null || true
             chmod -R +x /tmp/ipswbin 2>/dev/null || true
             found=$(find /tmp/ipswbin -maxdepth 3 -type f -name ipsw | head -1)
-            if [ -n "$found" ]; then ln -sf "$found" /tmp/ipswbin/ipsw; fi
+            if [ -n "$found" ] && [ "$found" != "/tmp/ipswbin/ipsw" ]; then ln -sf "$found" /tmp/ipswbin/ipsw; fi
             export PATH="/tmp/ipswbin:$PATH"
           fi
           ls -la /tmp/ipswbin | head -8 || true
