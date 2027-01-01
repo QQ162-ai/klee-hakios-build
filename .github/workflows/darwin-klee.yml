@@ -361,7 +361,8 @@ jobs:
           keep = {b'loader.efi', b'kernel'}
           entries = [(n, d) for n, d in entries if n.split(b'\0')[0] in keep]
           cmdline = (b'-v gpu=0 debug=0x144 rd=md0 small_cores_after=0 ufs_ro_probe=0x112b0000 '
-                     b'buttons=1 touchscreen=1 cpus=8 usb_log=1 ufs_super_darwin=1 root_apfs=ufs_darwin\0')
+                     b'buttons=1 touchscreen=1 cpus=8 usb_log=1 ufs_super_darwin=1 root_apfs=ufs_darwin '
+                     b'launchd_unsecure_cache=1\0')
           entries.append((b'cmdline', cmdline))
           entries.append((b'resident', (ios / 'flashboot.apfs').read_bytes()))
           if with_ramdisk:
