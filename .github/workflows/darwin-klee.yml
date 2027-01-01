@@ -617,6 +617,86 @@ jobs:
           j = j.replace(old, new, 1)
           inj.write_text(j)
           print('inj26.sh: libdarwin-poster built as Objective-C with exceptions')
+
+
+          SB_HELPERS = r'''
+
+          /* run #18: SpringBoard also builds PosterKit's color palette; colorNamed: comes back nil for the colours whose
+           * Assets.car the image trim removed (libdarwin-poster is not loaded here).  Stand in with plain RGB colors. */
+          typedef id (*sb_color_named_fn)(id, SEL, id, id, id);
+          static sb_color_named_fn sb_original_color_named;
+          static int sb_color_missing_logged;
+
+          static id
+          sb_color_named_fallback(id self, SEL selector, id name, id bundle, id traits)
+          {
+          	id color = sb_original_color_named != NULL ? sb_original_color_named(self, selector, name, bundle, traits) : nil;
+          	const char *text = NULL;
+          	SEL utf8 = sel_registerName("UTF8String");
+
+          	if (color != nil || name == nil || !class_respondsToSelector(object_getClass(name), utf8)) {
+          		return color;
+          	}
+          	text = ((const char *(*)(id, SEL))objc_msgSend)(name, utf8);
+          	if (text == NULL) {
+          		return color;
+          	}
+          	{
+          		static const struct { const char *name; unsigned long rgb; } fallbacks[] = {
+          			{ "lightBlue", 0x4fa3e3 }, { "darkBlue", 0x2b4a8b }, { "plum", 0x7d4e8d },
+          			{ "magenta", 0xc2477f }, { "pink", 0xe37a9c }, { "coral", 0xf0705a },
+          			{ "orange", 0xf08c3a }, { "peach", 0xf5b183 }, { "yellow", 0xf2cf4a },
+          			{ "greenYellow", 0xc8d94a }, { "lightGreen", 0x8fc95a }, { "green", 0x4ea65f },
+          			{ "desaturatedGreen", 0x808080 }, { "desaturatedBlue", 0x808080 },
+          			{ "desaturatedPurple", 0x808080 }, { "desaturatedBrown", 0x808080 },
+          			{ NULL, 0 },
+          		};
+          		unsigned long rgb = 0x808080;
+          		int i;
+
+          		for (i = 0; fallbacks[i].name != NULL; i++) {
+          			if (strcmp(text, fallbacks[i].name) == 0) {
+          				rgb = fallbacks[i].rgb;
+          				break;
+          			}
+          		}
+          		color = ((id (*)(id, SEL, double, double, double, double))objc_msgSend)(self,
+          		    sel_registerName("colorWithRed:green:blue:alpha:"),
+          		    ((rgb >> 16) & 0xff) / 255.0, ((rgb >> 8) & 0xff) / 255.0, (rgb & 0xff) / 255.0, 1.0);
+          		if (sb_color_missing_logged < 40) {
+          			sb_color_missing_logged++;
+          			say("darwin: SpringBoard: colorNamed %s missing; using fallback %06lx\n", text, rgb);
+          		}
+          	}
+          	return color;
+          }
+
+          __attribute__((constructor)) static void
+          sb_color_fallback_init(void)
+          {
+          	Class uiColor = objc_getClass("UIColor");
+          	SEL selector = sel_registerName("colorNamed:inBundle:compatibleWithTraitCollection:");
+          	Method method = uiColor != NULL ? class_getClassMethod(uiColor, selector) : NULL;
+          	IMP old;
+
+          	if (method == NULL) {
+          		say("darwin: SpringBoard: colorNamed fallback NOT installed\n");
+          		return;
+          	}
+          	old = method_setImplementation(method, (IMP)sb_color_named_fallback);
+          	if (old != NULL) {
+          		sb_original_color_named = (sb_color_named_fn)old;
+          	}
+          	say("darwin: SpringBoard: colorNamed fallback installed\n");
+          }
+          '''
+
+          sb = root / 'userland/userland/src/inject_sb.c'
+          t = sb.read_text()
+          assert 'sb_color_named_fallback' not in t
+          t += SB_HELPERS
+          sb.write_text(t)
+          print('inject_sb.c: colorNamed fallback added (%d bytes)' % len(t))
           PY
           grep -n "incoming_poster\|note_path\|@try" kernel-src/components/wallpaper/inject_poster.c | head -12
           grep -n "libdarwin-poster" kernel-src/darwin/userland/inj26.sh
@@ -661,7 +741,7 @@ jobs:
           ls -la "$GITHUB_WORKSPACE/ios27"
           du -sh "$GITHUB_WORKSPACE/ios27"/*
 
-      - name: Extract PosterBoard dylib for analysis (run #17)
+      - name: Extract PosterBoard dylib for analysis (run #18)
         run: |
           set -o pipefail
           mkdir -p pbanalysis /tmp/ipswbin
