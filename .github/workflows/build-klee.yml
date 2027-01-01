@@ -11,6 +11,8 @@ name: build-klee
 
 on:
   push:
+    paths:
+      - 'u-boot-klee-fix.patch'
   workflow_dispatch:
 
 permissions:

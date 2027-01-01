@@ -246,11 +246,22 @@ jobs:
             python3 darwin/tools/mkimage26.py --prune "$IOS/system27.apfs" 2>&1 | tee "$GITHUB_WORKSPACE/logs/mkimage26.log" | tail -10
           ls -la "$IOS/system27.apfs"
           python3 - <<'PY'
-          import os, sys
-          n = os.path.getsize(os.environ['IOS'] + '/system27.apfs')
+          import os, subprocess, sys
+          ios = os.environ['IOS']
+          n = os.path.getsize(ios + '/system27.apfs')
           lim = 3520 * 1024 * 1024
           print(f'system27.apfs {n} bytes ({n/1048576:.1f} MiB), slice limit {lim/1048576:.0f} MiB')
-          sys.exit(0 if n <= lim else 1)
+          if n > lim:
+              print(f'OVER by {(n-lim)/1048576:.1f} MiB -- measuring what is in the image tree:')
+              work = ios + '/image-tree-prune'
+              for cmd in (f'du -x -m --max-depth=4 "{work}" | sort -rn | head -70',
+                          f"find \"{work}\" -type f -size +30M -printf '%s %p\\n' | sort -rn | head -60",
+                          f"find \"{work}\" -type f -name '*.car' -printf '%s\\n' | awk '{{s+=$1; n++}} END {{printf \"CAR: %d files %.1f MiB\\n\", n, s/1048576}}'",
+                          f"find \"{work}\" -type f \\( -name '*.ttc' -o -name '*.ttf' -o -name '*.otf' \\) -printf '%s %p\\n' | sort -rn | head -30",
+                          f"du -x -sm \"{work}/Applications\" \"{work}/System/Library/Fonts\" \"{work}/System/Library/PrivateFrameworks\" \"{work}/System/Library/Frameworks\" \"{work}/usr\" \"{work}/System/Cryptexes\" 2>/dev/null | sort -rn"):
+                  print('$', cmd)
+                  subprocess.run(['bash', '-c', cmd])
+              sys.exit(1)
           PY
 
       - name: Build U-Boot for klee
