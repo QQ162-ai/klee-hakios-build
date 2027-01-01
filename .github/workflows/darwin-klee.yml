@@ -693,10 +693,11 @@ jobs:
 
           SB_SPOTLIGHT = r'''
 
-          /* run #21: +[FBSSceneClientIdentity identityForProcessIdentity:] traps (BRK #0 in its .cold.1) while the
-           * lock-screen Spotlight multiplexing view configures its scene handle: /Applications/Spotlight.app was
-           * dropped by the image trim, so the scene request has no process identity.  Leave out the one delegate
-           * method that asks for it. */
+          /* run #22: the lock-screen Spotlight view builds its scene handle from -viewWillAppear: itself (the run 21
+           * didBecomeActiveDelegate hook landed but the stack does not go through it).  Because /Applications/Spotlight.app
+           * is still absent from the trimmed system image, -[SBSpotlightMultiplexingViewController viewWillAppear:]
+           * -> _getSceneHandleFromSceneManager: -> SBApplicationSceneHandleRequest -> +[FBSSceneClientIdentity
+           * identityForProcessIdentity:] traps with BRK #0.  Leave viewWillAppear: out entirely. */
           static int sb_spotlight_said;
 
           static void
@@ -708,25 +709,64 @@ jobs:
           	}
           }
 
+          static void
+          sb_spotlight_view_will_appear(id self, SEL selector)
+          {
+          	if (sb_spotlight_said < 4) {
+          		sb_spotlight_said++;
+          		say("darwin: SpringBoard: Spotlight viewWillAppear left out\n");
+          	}
+          }
+
+          static id
+          sb_spotlight_no_scene_handle(id self, SEL selector)
+          {
+          	return nil;
+          }
+
           __attribute__((constructor)) static void
           sb_spotlight_guard_init(void)
           {
           	size_t length = 0;
           	uintptr_t cache = (uintptr_t)_dyld_get_shared_cache_range(&length);
-          	Class cls = objc_getClass("SBSpotlightMultiplexingViewController");
-          	SEL selector = sel_registerName("didBecomeActiveDelegate");
-          	Method method = cls != NULL ? class_getInstanceMethod(cls, selector) : NULL;
-          	IMP original = method ? method_getImplementation(method) : NULL;
           	uintptr_t unslid = cache >= CACHE_BASE ? cache - CACHE_BASE : 0;
-          	uintptr_t expected = 0x2277a14d4UL + unslid;
-
-          	if (original == NULL || (uintptr_t)original != expected) {
-          		say("darwin: SpringBoard: Spotlight delegate NOT hooked: found %#lx, expected %#lx\n",
-          		    original != NULL ? (uintptr_t)original - unslid : 0, 0x2277a14d4UL);
+          	Class cls = objc_getClass("SBSpotlightMultiplexingViewController");
+          	if (cls == NULL) {
+          		say("darwin: SpringBoard: Spotlight class missing\n");
           		return;
           	}
-          	method_setImplementation(method, (IMP)sb_spotlight_did_become_active_delegate);
-          	say("darwin: SpringBoard: Spotlight delegate hooked\n");
+          	SEL active_sel = sel_registerName("didBecomeActiveDelegate");
+          	Method active = class_getInstanceMethod(cls, active_sel);
+          	IMP active_imp = active ? method_getImplementation(active) : NULL;
+          	if (active_imp != NULL && (uintptr_t)active_imp == 0x2277a14d4UL + unslid) {
+          		method_setImplementation(active, (IMP)sb_spotlight_did_become_active_delegate);
+          		say("darwin: SpringBoard: Spotlight delegate hooked\n");
+          	} else {
+          		say("darwin: SpringBoard: Spotlight delegate NOT hooked: found %#lx, expected %#lx\n",
+          		    active_imp != NULL ? (uintptr_t)active_imp - unslid : 0, 0x2277a14d4UL);
+          	}
+          	SEL appear_sel = sel_registerName("viewWillAppear:");
+          	Method appear = class_getInstanceMethod(cls, appear_sel);
+          	IMP appear_imp = appear ? method_getImplementation(appear) : NULL;
+          	if (appear_imp == NULL) {
+          		say("darwin: SpringBoard: Spotlight viewWillAppear missing\n");
+          		return;
+          	}
+          	if ((uintptr_t)appear_imp - unslid >= 0x2277a0b8cUL && (uintptr_t)appear_imp - unslid < 0x2277a0e3cUL) {
+          		method_setImplementation(appear, (IMP)sb_spotlight_view_will_appear);
+          		say("darwin: SpringBoard: Spotlight viewWillAppear hooked\n");
+          	} else {
+          		say("darwin: SpringBoard: Spotlight viewWillAppear NOT hooked: found %#lx\n",
+          		    (uintptr_t)appear_imp - unslid);
+          	}
+          	SEL handle_sel = sel_registerName("_getSceneHandleFromSceneManager:");
+          	Method handle = class_getInstanceMethod(cls, handle_sel);
+          	if (handle != NULL) {
+          		method_setImplementation(handle, (IMP)sb_spotlight_no_scene_handle);
+          		say("darwin: SpringBoard: Spotlight scene handle getter left out\n");
+          	} else {
+          		say("darwin: SpringBoard: Spotlight _getSceneHandleFromSceneManager: missing\n");
+          	}
           }
           '''
 
