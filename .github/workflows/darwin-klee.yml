@@ -242,6 +242,63 @@ jobs:
           bash darwin/userland/inj26.sh 2>&1 | tee "$GITHUB_WORKSPACE/logs/inj26.log" | tail -20
           bash darwin/userland/root26-darwin.sh 2>&1 | tee "$GITHUB_WORKSPACE/logs/root26.log" | tail -20
           ls -la "$IOS"/root26-darwin.apfs "$IOS"/flashboot.apfs
+          # run #5 measured: --prune RAM_APPS=0 gives 4038.8 MiB, over the 3520 MiB super-tail slice by 518.8 MiB.
+          # Drop the parts a boot to SpringBoard does not load, from the sources mkimage26 selects from.
+          python3 - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          ios = Path(os.environ['IOS'])
+          roots = [ios / 'rootfs', ios / 'cryptex' / 'os', ios / 'cryptex' / 'app']
+          drop_dirs = [
+              'Applications',
+              'private/var/staged_system_apps',
+              'System/Library/PreferenceBundles',
+              'System/Library/Health',
+              'System/Library/Fonts/CoreAddition',
+              'System/Library/Fonts/CoreUI',
+              'System/Library/CoreServices/BluetoothUIService.app',
+              'Library/Audio/Tunings',
+              'usr/share/i18n/csmapper',
+              'usr/share/morphun',
+              'System/Library/PrivateFrameworks/WeatherUI.framework',
+              'System/Library/PrivateFrameworks/AvatarKit.framework',
+              'System/Library/PrivateFrameworks/PassKitUI.framework',
+              'System/Library/PrivateFrameworks/FRC.framework',
+              'System/Library/PrivateFrameworks/PhotoAnalysis.framework',
+              'System/Library/PrivateFrameworks/TextRecognition.framework',
+              'System/Library/PrivateFrameworks/CoreEmoji.framework',
+              'System/Library/PrivateFrameworks/AppleCVA.framework',
+              'System/Library/PrivateFrameworks/CoreMLOdie.framework',
+          ]
+          car_keep = ('CoreGlyphs.bundle', 'CoreTypes.bundle', 'MobileCoreTypes.bundle', '/CoreServices/')
+          freed = 0
+          for r in roots:
+              if not r.is_dir():
+                  continue
+              for rel in drop_dirs:
+                  p = r / rel
+                  if p.is_dir():
+                      for dp, dn, fns in os.walk(p):
+                          for fn in fns:
+                              try:
+                                  freed += os.path.getsize(os.path.join(dp, fn))
+                              except OSError:
+                                  pass
+                      shutil.rmtree(p)
+              for dp, dn, fns in os.walk(r):
+                  for fn in fns:
+                      if not fn.endswith('.car'):
+                          continue
+                      full = os.path.join(dp, fn)
+                      if any(k in full for k in car_keep):
+                          continue
+                      try:
+                          freed += os.path.getsize(full)
+                          os.remove(full)
+                      except OSError:
+                          pass
+          print(f'extra trim: dropped {freed / 1048576:.1f} MiB of image-tree sources')
+          PY
           LAUNCHDAEMONS="$IOS/jobs26" WORK="$IOS/image-tree-prune" RAM_APPS=0 WALLPAPER=yellow \
             python3 darwin/tools/mkimage26.py --prune "$IOS/system27.apfs" 2>&1 | tee "$GITHUB_WORKSPACE/logs/mkimage26.log" | tail -10
           ls -la "$IOS/system27.apfs"
