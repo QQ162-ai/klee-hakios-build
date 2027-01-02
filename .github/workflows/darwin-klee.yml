@@ -770,11 +770,290 @@ jobs:
           }
           '''
 
+          SB_DIAG = r'''
+          /* run #23 diagnostics: where touches go on the home screen, what the widget stack does, whether an
+           * icon tap asks anyone to open an application, and what the window and layer tree hold while the
+           * home screen is up.  Read-only: every hook calls the original.  Boot-arg sb_diag=0 turns it off. */
+
+          static IMP sb_diag_send_event_orig;
+          static IMP sb_diag_hit_test_orig;
+          static IMP sb_diag_widget_will_appear_orig;
+          static IMP sb_diag_widget_did_appear_orig;
+          static IMP sb_diag_launch_app_orig;
+          static IMP sb_diag_fbs_open_orig;
+          static int sb_diag_touch_lines;
+          static int sb_diag_move_lines;
+          static int sb_diag_hit_lines;
+          static int sb_diag_widget_lines;
+          static int sb_diag_launch_lines;
+
+          static void
+          sb_diag_send_event(id self, SEL selector, id event)
+          {
+          	long type = -1;
+
+          	if (event != NULL && class_respondsToSelector(object_getClass(event), sel_registerName("type"))) {
+          		type = SEND(long, event, "type");
+          	}
+          	if (type == 0 && sb_diag_touch_lines < 90) {
+          		id touches = class_respondsToSelector(object_getClass(event), sel_registerName("allTouches")) ? SEND(id, event, "allTouches") : NULL;
+          		id touch = touches != NULL ? SEND(id, touches, "anyObject") : NULL;
+
+          		if (touch != NULL) {
+          			long phase = class_respondsToSelector(object_getClass(touch), sel_registerName("phase")) ? SEND(long, touch, "phase") : -1;
+          			CGPoint at = SEND(CGPoint, touch, "locationInWindow");
+          			id view = SEND(id, touch, "view");
+          			id window = SEND(id, touch, "window");
+          			unsigned long fingers = touches != NULL ? (unsigned long)SEND(unsigned long, touches, "count") : 0ul;
+
+          			if (phase != 1 || sb_diag_move_lines < 6) {
+          				sb_diag_touch_lines++;
+          				if (phase == 1) {
+          					sb_diag_move_lines++;
+          				}
+          				say("darwin: SB input: touch phase %ld (0 down 1 move 2 still 3 up 4 cancel) at (%.0f,%.0f) fingers %lu view %s window %s\n",
+          				    phase, at.x, at.y, fingers, view ? object_getClassName(view) : "nil",
+          				    window ? object_getClassName(window) : "nil");
+          			}
+          		}
+          	}
+          	if (sb_diag_send_event_orig != NULL) {
+          		((void (*)(id, SEL, id))sb_diag_send_event_orig)(self, selector, event);
+          	}
+          }
+
+          static id
+          sb_diag_hit_test(id self, SEL selector, CGPoint point, id event)
+          {
+          	id view = sb_diag_hit_test_orig != NULL ?
+          	    ((id (*)(id, SEL, CGPoint, id))sb_diag_hit_test_orig)(self, selector, point, event) : nil;
+          	long type = -1;
+
+          	if (event != NULL && class_respondsToSelector(object_getClass(event), sel_registerName("type"))) {
+          		type = SEND(long, event, "type");
+          	}
+          	if (type == 0 && sb_diag_hit_lines < 70) {
+          		sb_diag_hit_lines++;
+          		say("darwin: SB input: hit test (%.0f,%.0f) window %s -> %s\n", point.x, point.y,
+          		    object_getClassName(self), view ? object_getClassName(view) : "nil");
+          	}
+          	return view;
+          }
+
+          static void
+          sb_diag_widget_say(id self, const char *which, BOOL animated)
+          {
+          	id view = class_respondsToSelector(object_getClass(self), sel_registerName("view")) ? SEND(id, self, "view") : NULL;
+          	id superview = view != NULL ? SEND(id, view, "superview") : NULL;
+          	id window = view != NULL ? SEND(id, view, "window") : NULL;
+          	id subviews = view != NULL ? SEND(id, view, "subviews") : NULL;
+          	double alpha = view != NULL ? SEND(double, view, "alpha") : -1.0;
+          	BOOL hidden = view != NULL ? SEND(BOOL, view, "isHidden") : NO;
+
+          	say("darwin: SB widget: %s %p animated %d view %s hidden %d alpha %.2f window %s superview %s subviews %lu\n",
+          	    which, (void *)self, animated, view ? object_getClassName(view) : "nil", hidden, alpha,
+          	    window ? object_getClassName(window) : "nil", superview ? object_getClassName(superview) : "nil",
+          	    subviews ? (unsigned long)SEND(unsigned long, subviews, "count") : 0ul);
+          }
+
+          static void
+          sb_diag_widget_will_appear(id self, SEL selector, BOOL animated)
+          {
+          	if (sb_diag_widget_lines < 50) {
+          		sb_diag_widget_lines++;
+          		sb_diag_widget_say(self, "viewWillAppear", animated);
+          	}
+          	if (sb_diag_widget_will_appear_orig != NULL) {
+          		((void (*)(id, SEL, BOOL))sb_diag_widget_will_appear_orig)(self, selector, animated);
+          	}
+          }
+
+          static void
+          sb_diag_widget_did_appear(id self, SEL selector, BOOL animated)
+          {
+          	if (sb_diag_widget_lines < 50) {
+          		sb_diag_widget_lines++;
+          		sb_diag_widget_say(self, "viewDidAppear", animated);
+          	}
+          	if (sb_diag_widget_did_appear_orig != NULL) {
+          		((void (*)(id, SEL, BOOL))sb_diag_widget_did_appear_orig)(self, selector, animated);
+          	}
+          }
+
+          static BOOL
+          sb_diag_launch_app(id self, SEL selector, id identifier, BOOL suspended)
+          {
+          	if (sb_diag_launch_lines < 40) {
+          		sb_diag_launch_lines++;
+          		say("darwin: SB launch: launchApplicationWithIdentifier %s suspended %d\n", text_of(identifier), suspended);
+          	}
+          	return sb_diag_launch_app_orig != NULL ? ((BOOL (*)(id, SEL, id, BOOL))sb_diag_launch_app_orig)(self, selector, identifier, suspended) : NO;
+          }
+
+          static void
+          sb_diag_fbs_open(id self, SEL selector, id identifier, id options, id result)
+          {
+          	if (sb_diag_launch_lines < 40) {
+          		sb_diag_launch_lines++;
+          		say("darwin: SB launch: FBSSystemService openApplication %s\n", text_of(identifier));
+          	}
+          	if (sb_diag_fbs_open_orig != NULL) {
+          		((void (*)(id, SEL, id, id, id))sb_diag_fbs_open_orig)(self, selector, identifier, options, result);
+          	}
+          }
+
+          static void
+          sb_diag_list_methods(const char *class_name, const char *needle, int max)
+          {
+          	Class cls = objc_getClass(class_name);
+          	unsigned int count = 0, i, shown = 0;
+          	Method *methods;
+
+          	if (cls == NULL) {
+          		say("darwin: SB diag: class %s not found\n", class_name);
+          		return;
+          	}
+          	methods = class_copyMethodList(cls, &count);
+          	say("darwin: SB diag: %s has %u methods (showing %s up to %d)\n", class_name, count, needle[0] ? needle : "all", max);
+          	for (i = 0; methods != NULL && i < count && shown < (unsigned)max; i++) {
+          		const char *name = sel_getName(method_getName(methods[i]));
+
+          		if (needle[0] == 0 || strstr(name, needle) != NULL) {
+          			const char *types = method_getTypeEncoding(methods[i]);
+          			shown++;
+          			say("darwin: SB diag:   -[%s %s] %s\n", class_name, name, types ? types : "?");
+          		}
+          	}
+          	if (methods != NULL) {
+          		free(methods);
+          	}
+          }
+
+          static void
+          sb_diag_dump_layers(int tag)
+          {
+          	say("darwin: SB diag: layer dump %d begins\n", tag);
+          	layers();
+          	say("darwin: SB diag: layer dump %d ends\n", tag);
+          }
+
+          static Method
+          sb_diag_own_method(Class cls, SEL sel)
+          {
+          	Method *list;
+          	unsigned int count = 0, i;
+          	Method found = NULL;
+
+          	if (cls == NULL) {
+          		return NULL;
+          	}
+          	list = class_copyMethodList(cls, &count);
+          	for (i = 0; list != NULL && i < count; i++) {
+          		if (sel_isEqual(method_getName(list[i]), sel)) {
+          			found = list[i];
+          			break;
+          		}
+          	}
+          	if (list != NULL) {
+          		free(list);
+          	}
+          	return found;
+          }
+
+          static void
+          sb_diag_install(void)
+          {
+          	Class app = objc_getClass("UIApplication");
+          	Class window = objc_getClass("UIWindow");
+          	Class widget = objc_getClass("SBHWidgetStackViewController");
+          	Class fbs = objc_getClass("FBSSystemService");
+          	Method m;
+
+          	if ((m = sb_diag_own_method(app, sel_registerName("sendEvent:"))) != NULL) {
+          		sb_diag_send_event_orig = method_getImplementation(m);
+          		method_setImplementation(m, (IMP)sb_diag_send_event);
+          		say("darwin: SB diag: UIApplication sendEvent: hooked\n");
+          	} else {
+          		say("darwin: SB diag: UIApplication sendEvent: not own method\n");
+          	}
+          	if ((m = sb_diag_own_method(fbs, sel_registerName("openApplication:options:withResult:"))) != NULL) {
+          		sb_diag_fbs_open_orig = method_getImplementation(m);
+          		method_setImplementation(m, (IMP)sb_diag_fbs_open);
+          		say("darwin: SB diag: FBSSystemService openApplication hooked\n");
+          	} else {
+          		say("darwin: SB diag: FBSSystemService openApplication not own method\n");
+          	}
+          	if ((m = sb_diag_own_method(app, sel_registerName("launchApplicationWithIdentifier:suspended:"))) != NULL) {
+          		sb_diag_launch_app_orig = method_getImplementation(m);
+          		method_setImplementation(m, (IMP)sb_diag_launch_app);
+          		say("darwin: SB diag: launchApplicationWithIdentifier hooked\n");
+          	} else {
+          		say("darwin: SB diag: launchApplicationWithIdentifier not own method\n");
+          	}
+          	if ((m = sb_diag_own_method(window, sel_registerName("hitTest:withEvent:"))) != NULL) {
+          		sb_diag_hit_test_orig = method_getImplementation(m);
+          		method_setImplementation(m, (IMP)sb_diag_hit_test);
+          		say("darwin: SB diag: UIWindow hitTest hooked\n");
+          	} else {
+          		say("darwin: SB diag: UIWindow hitTest not own method\n");
+          	}
+          	if (widget == NULL) {
+          		say("darwin: SB diag: SBHWidgetStackViewController not present\n");
+          	} else {
+          		if ((m = sb_diag_own_method(widget, sel_registerName("viewWillAppear:"))) != NULL) {
+          			sb_diag_widget_will_appear_orig = method_getImplementation(m);
+          			method_setImplementation(m, (IMP)sb_diag_widget_will_appear);
+          			say("darwin: SB diag: widget viewWillAppear hooked\n");
+          		} else {
+          			say("darwin: SB diag: widget viewWillAppear not own method\n");
+          		}
+          		if ((m = sb_diag_own_method(widget, sel_registerName("viewDidAppear:"))) != NULL) {
+          			sb_diag_widget_did_appear_orig = method_getImplementation(m);
+          			method_setImplementation(m, (IMP)sb_diag_widget_did_appear);
+          			say("darwin: SB diag: widget viewDidAppear hooked\n");
+          		} else {
+          			say("darwin: SB diag: widget viewDidAppear not own method\n");
+          		}
+          	}
+          	sb_diag_list_methods("SBIconView", "Tap", 24);
+          	sb_diag_list_methods("SBIconController", "launch", 24);
+          	sb_diag_list_methods("SBIconController", "Launch", 24);
+          	sb_diag_list_methods("SBHWidgetStackViewController", "", 24);
+          }
+
+          static void
+          sb_diag_schedule(int seconds, int tag)
+          {
+          	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)seconds * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+          		sb_diag_dump_layers(tag);
+          	});
+          }
+
+          __attribute__((constructor)) static void
+          sb_diag_init(void)
+          {
+          	char args[1024] = "";
+          	size_t size = sizeof(args) - 1;
+
+          	if (sysctlbyname("kern.bootargs", args, &size, NULL, 0) == 0 && boot_arg(args, "sb_diag=0")) {
+          		say("darwin: SB diag: off (sb_diag=0)\n");
+          		return;
+          	}
+          	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 8 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+          		sb_diag_install();
+          	});
+          	sb_diag_schedule(50, 1);
+          	sb_diag_schedule(85, 2);
+          	sb_diag_schedule(120, 3);
+          }
+          '''
+
           sb = root / 'userland/userland/src/inject_sb.c'
           t = sb.read_text()
           assert 'sb_color_named_fallback' not in t
           assert 'sb_spotlight_guard_init' not in t
-          t += SB_HELPERS + SB_SPOTLIGHT
+          assert 'sb_diag_init' not in t
+          t += SB_HELPERS + SB_SPOTLIGHT + SB_DIAG
           sb.write_text(t)
           print('inject_sb.c: colorNamed fallback added (%d bytes)' % len(t))
           PY
